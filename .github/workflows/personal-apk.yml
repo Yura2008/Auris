@@ -27,8 +27,8 @@ jobs:
         uses: android-actions/setup-android@v4
       - name: Install required Android platform and CMake
         run: |
-          sdkmanager --channel=3 --list | grep -E "platforms;android-|cmake;3.22.1" || true
-          sdkmanager --channel=3 "platforms;android-37" "cmake;3.22.1"
+          sdkmanager "platforms;android-37.0" "cmake;3.22.1"
+          ls "$ANDROID_HOME/platforms"
       - name: Build signed side-by-side APK
         run: |
           chmod +x gradlew
@@ -54,8 +54,8 @@ jobs:
         uses: android-actions/setup-android@v4
       - name: Install required Android platform and CMake
         run: |
-          sdkmanager --channel=3 --list | grep -E "platforms;android-|cmake;3.22.1" || true
-          sdkmanager --channel=3 "platforms;android-37" "cmake;3.22.1"
+          sdkmanager "platforms;android-37.0" "cmake;3.22.1"
+          ls "$ANDROID_HOME/platforms"
       - name: Test recording matching and local playlists
         run: |
           chmod +x gradlew

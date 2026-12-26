@@ -26,7 +26,9 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
       - name: Install required Android platform and CMake
-        run: sdkmanager "platforms;android-37" "cmake;3.22.1"
+        run: |
+          sdkmanager --channel=3 --list | grep -E "platforms;android-|cmake;3.22.1" || true
+          sdkmanager --channel=3 "platforms;android-37" "cmake;3.22.1"
       - name: Build signed side-by-side APK
         run: |
           chmod +x gradlew
@@ -51,7 +53,9 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
       - name: Install required Android platform and CMake
-        run: sdkmanager "platforms;android-37" "cmake;3.22.1"
+        run: |
+          sdkmanager --channel=3 --list | grep -E "platforms;android-|cmake;3.22.1" || true
+          sdkmanager --channel=3 "platforms;android-37" "cmake;3.22.1"
       - name: Test recording matching and local playlists
         run: |
           chmod +x gradlew

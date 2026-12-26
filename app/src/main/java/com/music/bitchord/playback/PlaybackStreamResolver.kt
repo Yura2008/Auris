@@ -539,7 +539,7 @@ internal class PlaybackStreamResolver(
                 .setHttpRequestHeaders(pinned.headers)
                 .build()
         }
-        val target = SourceResolver.targetIn(dataSpec.uri)
+        val target = SourceResolver.targetIn(dataSpec.uri).copy(strictRecording = true)
         // Set when the answer is YouTube's own stream rather than a source's.
         // That stream is pinned as YouTube's, not as a substitute, so the pin
         // follows the YouTube switch like any other YouTube pin: the purge

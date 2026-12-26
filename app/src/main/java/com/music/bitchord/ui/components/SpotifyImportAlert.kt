@@ -58,13 +58,14 @@ fun SpotifyImportAlert(
     hazeState: HazeState,
     signedIn: Boolean,
     /** Called once the songs are matched; [privacy] is meaningful only when signed in. */
-    onImported: (title: String, privacy: PlaylistPrivacy, songs: List<Song>) -> Unit,
+    onImported: (title: String, privacy: PlaylistPrivacy, songs: List<Song>, local: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var link by remember { mutableStateOf("") }
     var privacy by remember { mutableStateOf(PlaylistPrivacy.PRIVATE) }
+    var local by remember { mutableStateOf(true) }
     var working by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var failed by remember { mutableStateOf(false) }
@@ -87,7 +88,7 @@ fun SpotifyImportAlert(
                     status = context.getString(R.string.spotify_import_matching, done, total)
                 }
                 if (songs.isEmpty()) error(context.getString(R.string.spotify_import_none))
-                onImported(name, privacy, songs)
+                onImported(name, privacy, songs, local || !signedIn)
                 if (missed.isEmpty()) onDismiss() else unmatched = missed
             } catch (e: CancellationException) {
                 throw e
@@ -170,6 +171,32 @@ fun SpotifyImportAlert(
                 )
                 if (signedIn) {
                     Text(
+                        text = stringResource(R.string.playlist_location),
+                        modifier = Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 6.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(true, false).forEach { choice ->
+                            Box(
+                                modifier = Modifier.weight(1f)
+                                    .clip(RoundedCornerShape(percent = 50))
+                                    .background(if (choice == local) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
+                                    .clickable(enabled = !working) { local = choice }
+                                    .padding(vertical = 7.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = stringResource(if (choice) R.string.on_device else R.string.playlist_youtube_music),
+                                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 12.sp),
+                                    color = if (choice == local) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+                }
+                if (signedIn && !local) {
+                    Text(
                         text = stringResource(R.string.who_can_see_it),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -196,7 +223,11 @@ fun SpotifyImportAlert(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = option.label,
+                                    text = stringResource(when (option) {
+                                        PlaylistPrivacy.PRIVATE -> R.string.playlist_privacy_private
+                                        PlaylistPrivacy.UNLISTED -> R.string.playlist_privacy_unlisted
+                                        PlaylistPrivacy.PUBLIC -> R.string.playlist_privacy_public
+                                    }),
                                     style = MaterialTheme.typography.labelLarge.copy(fontSize = 12.sp),
                                     color = if (selected) MaterialTheme.colorScheme.onPrimary
                                     else MaterialTheme.colorScheme.onSurfaceVariant,

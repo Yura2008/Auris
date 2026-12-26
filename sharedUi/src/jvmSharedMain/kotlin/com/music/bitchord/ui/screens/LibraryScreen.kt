@@ -136,6 +136,7 @@ fun LibraryScreen(
      * The folders themselves, as cards on the On Device shelf.
      */
     folders: List<ShelfItem> = emptyList(),
+    localPlaylistItems: List<ShelfItem> = emptyList(),
 
     /**
      * A shelf's "Show all" — every shelf's row here stops at five cards (see
@@ -234,7 +235,7 @@ fun LibraryScreen(
                 LibrarySegmentBar(
                     selected = currentSegment,
                     onSelect = { setSegment(it) },
-                    onCreate = onNewFolder,
+                    onCreate = if (currentSegment == LibrarySegment.Playlists) onNewPlaylist else onNewFolder,
                     modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 6.dp),
                 )
             }
@@ -295,10 +296,13 @@ fun LibraryScreen(
                 }
 
                 LibrarySegment.Playlists -> {
-                    val playlists = shelfNamed(PLAYLISTS)
-                    if (playlists != null || !signedIn) {
+                    val remotePlaylists = shelfNamed(PLAYLISTS)
+                    val playlists = (remotePlaylists ?: HomeShelf(PLAYLISTS, emptyList())).copy(
+                        items = localPlaylistItems + remotePlaylists?.items.orEmpty(),
+                    )
+                    run {
                         item(key = "shelf:$PLAYLISTS", contentType = LazyContent.SHELF) {
-                            val shelf = filtered(playlists ?: HomeShelf(PLAYLISTS, emptyList()))
+                            val shelf = filtered(playlists)
                             PlaylistShelf(
                                 shelf = shelf,
                                 onItemClick = onShelfItemClick,
@@ -321,9 +325,7 @@ fun LibraryScreen(
                             )
                         }
                     }
-                    if (playlists == null && signedIn && shelfNamed(PODCASTS) == null) {
-                        item(key = "empty:playlists", contentType = LazyContent.MESSAGE) { LibraryEmptySegment() }
-                    }
+                    // The create-playlist row remains available even when both libraries are empty.
                 }
 
                 LibrarySegment.Artists -> {
@@ -617,7 +619,7 @@ private fun PlaylistShelf(
             NewShelfCard(
                 icon = BitChordIcons.Plus,
                 label = stringResource(Res.string.new_playlist),
-                subtitle = stringResource(Res.string.saved_to_youtube_music),
+                subtitle = stringResource(Res.string.playlist_create_location),
                 onClick = onNewPlaylist,
             )
         },
@@ -691,7 +693,7 @@ private fun NewPlaylistRow(onClick: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = stringResource(Res.string.saved_to_youtube_music),
+                text = stringResource(Res.string.playlist_create_location),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -864,7 +866,7 @@ fun LibraryGridPage(
                     NewShelfCard(
                         icon = BitChordIcons.Plus,
                         label = stringResource(Res.string.new_playlist),
-                        subtitle = stringResource(Res.string.saved_to_youtube_music),
+                        subtitle = stringResource(Res.string.playlist_create_location),
                         onClick = onNewPlaylist,
                         modifier = Modifier.fillMaxWidth(),
                     )

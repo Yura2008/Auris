@@ -102,7 +102,7 @@
     <string name="connected">Подключено</string>
     <string name="account_integrations">Аккаунт и интеграции</string>
     <string name="account_scrobbling">Аккаунт и скробблинг</string>
-    <string name="rich_presence">Rich Presence</string>
+    <string name="rich_presence">Статус активности Discord</string>
     <string name="scrobbling">Скробблинг</string>
     <string name="now_playing">Сейчас играет</string>
     <string name="selected">Выбрано</string>
@@ -163,7 +163,7 @@
     <string name="spatial_audio_subtitle">Расширяет стереодорожки для более глубокого погружения</string>
     <string name="spatial_audio_atmos_subtitle">Приостановлено для этого трека — Dolby Atmos уже пространственный</string>
     <string name="animated_cover_cellular">Воспроизводить анимированную обложку через мобильные данные</string>
-    <string name="replay">Replay</string>
+    <string name="replay">Итоги прослушивания</string>
     <string name="replay_subtitle">Ваши любимые песни, исполнители, альбомы и жанры</string>
     <string name="work_out_genres">Определять жанры</string>
     <string name="export_data">Экспорт данных</string>
@@ -436,7 +436,7 @@
     <string name="pause_countdown">%1$s до паузы</string>
     <string name="play_to_preview">Воспроизведите что-нибудь, чтобы заполнить предпросмотр.</string>
     <string name="playlist_name">Название плейлиста</string>
-    <string name="presence">Presence</string>
+    <string name="presence">Статус активности</string>
     <string name="preview">Предпросмотр</string>
     <string name="prioritize_syllable_lyrics">Приоритизировать текст по слогам</string>
     <string name="prioritize_syllable_lyrics_subtitle">Продолжать поиск после нахождения совпадения по строкам, чтобы найти текст по словам</string>
@@ -642,7 +642,7 @@
     <string name="smb_not_configured">Подключите общую папку в разделе «Источники»</string>
     <string name="smb_empty">В общей папке SMB не найдено аудиофайлов. Проверьте сервер в разделе «Источники».</string>
     <string name="smb_description">Укажите Auris общую музыкальную папку — NAS или общую папку Windows по SMB.</string>
-    <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
+    <string name="smb_server_hint">nas.local или 192.168.1.10:4445</string>
     <string name="smb_share_hint">Имя ресурса, например Music</string>
     <string name="smb_folder_hint">Папка (необязательно)</string>
     <string name="smb_disconnect">Отключить</string>
@@ -782,7 +782,7 @@
     <string name="listen_together_official_server_dialog_message">Эта вечеринка размещена на официальном сервере Auris.\n\nВернуться на официальный сервер и присоединиться к вечеринке %1$s?</string>
     <string name="listen_together_switch_failed_stayed_in_party">Не удалось присоединиться: %1$s. Вы остаётесь на вечеринке %2$s.</string>
     <string name="listen_together_switch_failed">Не удалось присоединиться: %1$s.</string>
-    <string name="listen_together_ping">%1$d ms</string>
+    <string name="listen_together_ping">%1$d мс</string>
     <string name="listen_together_server_offline_dash">—</string>
     <string name="listen_together_invalid_server_url">Неверный URL сервера. Введите правильный адрес (например, https://your-server.com)</string>
     <string name="listen_together_err_whitespace">URL сервера не может содержать пробелы</string>
@@ -924,7 +924,7 @@
     <string name="pipeline_loudness_measured">Измерено</string>
     <string name="pipeline_bit_exact">Бит в бит</string>
     <string name="loudness_measuring">Измерение…</string>
-    <string name="loudness_gain_db">%1$s dB</string>
+    <string name="loudness_gain_db">%1$s дБ</string>
     <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="profile_unavailable">На этой странице еще нет авторизованного профиля.</string>
@@ -1052,212 +1052,212 @@
     <string name="use_this_profile">Использовать этот профиль</string>
 
 
-    <string name="lyrics_offset">Lyrics offset</string>
+    <string name="lyrics_offset">Смещение текста песни</string>
 
 
 
 
 
-    <string name="auto_quick_picks">Quick picks</string>
+    <string name="auto_quick_picks">Быстрые рекомендации</string>
 
-    <string name="auto_recents">Recent</string>
+    <string name="auto_recents">Недавние</string>
 
-    <string name="auto_liked">Liked songs</string>
+    <string name="auto_liked">Понравившиеся песни</string>
 
-    <string name="auto_login_title">Sign in to YouTube on your phone</string>
+    <string name="auto_login_title">Войдите в YouTube на телефоне</string>
 
-    <string name="auto_login_subtitle">Open Auris on your phone to sign in</string>
+    <string name="auto_login_subtitle">Откройте Auris на телефоне, чтобы войти</string>
 
-    <string name="auto_empty_recents_title">No recent songs</string>
+    <string name="auto_empty_recents_title">Нет недавних песен</string>
 
-    <string name="auto_empty_recents_subtitle">Songs you play will appear here</string>
+    <string name="auto_empty_recents_subtitle">Здесь появятся песни, которые вы слушали</string>
 
-    <string name="auto_empty_quick_picks_title">No suggestions</string>
+    <string name="auto_empty_quick_picks_title">Нет рекомендаций</string>
 
-    <string name="auto_empty_quick_picks_subtitle">Check your connection and try again</string>
+    <string name="auto_empty_quick_picks_subtitle">Проверьте подключение и повторите попытку</string>
 
-    <string name="auto_empty_playlists_title">No playlists available</string>
+    <string name="auto_empty_playlists_title">Нет доступных плейлистов</string>
 
-    <string name="auto_empty_playlists_subtitle">Check your connection and try again</string>
+    <string name="auto_empty_playlists_subtitle">Проверьте подключение и повторите попытку</string>
 
-    <string name="auto_empty_liked_title">No liked songs</string>
+    <string name="auto_empty_liked_title">Нет понравившихся песен</string>
 
-    <string name="auto_empty_liked_subtitle">Tap the heart on a song to save it here</string>
+    <string name="auto_empty_liked_subtitle">Нажмите на сердечко рядом с песней, чтобы сохранить её здесь</string>
 
-    <string name="auto_empty_offline_title">No offline songs</string>
+    <string name="auto_empty_offline_title">Нет песен для офлайн-прослушивания</string>
 
-    <string name="auto_empty_offline_subtitle">Download songs on your phone to listen here</string>
+    <string name="auto_empty_offline_subtitle">Скачайте песни на телефон, чтобы слушать их здесь</string>
 
-    <string name="auto_unavailable_title">Content unavailable</string>
+    <string name="auto_unavailable_title">Контент недоступен</string>
 
-    <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
+    <string name="auto_unavailable_subtitle">Откройте папку заново и повторите попытку</string>
 
-    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_hint">Поиск по настройкам</string>
 
-    <string name="settings_search_empty">No settings match “%1$s”</string>
+    <string name="settings_search_empty">Нет настроек, соответствующих запросу «%1$s»</string>
 
-    <string name="prefer_music_only">Prefer music-only version</string>
+    <string name="prefer_music_only">Предпочитать аудиоверсию</string>
 
-    <string name="prefer_music_only_subtitle">For music videos, show the video details while finding and loading the catalogue audio version</string>
+    <string name="prefer_music_only_subtitle">Для музыкальных клипов отображать сведения о видео, но находить и воспроизводить аудиоверсию из каталога</string>
     <string name="smart_version_alignment">Умное выравнивание аудио</string>
     <string name="smart_version_alignment_subtitle">Анализирует звуковые волны, чтобы найти точно соответствующий момент воспроизведения</string>
 
-    <string name="equalizer_footer">Shapes the sound inside Auris, before it reaches the system.</string>
+    <string name="equalizer_footer">Изменяет звучание внутри Auris до его передачи системе.</string>
 
-    <string name="equalizer_dynamic">Dynamic</string>
+    <string name="equalizer_dynamic">Динамический</string>
 
-    <string name="equalizer_manual">Manual</string>
+    <string name="equalizer_manual">Ручной</string>
 
-    <string name="equalizer_tone">Tone</string>
+    <string name="equalizer_tone">Тембр</string>
 
-    <string name="equalizer_tilt">Tilt</string>
+    <string name="equalizer_tilt">Наклон</string>
 
-    <string name="equalizer_contour">Contour</string>
+    <string name="equalizer_contour">Контур</string>
 
-    <string name="equalizer_broad">Broad</string>
+    <string name="equalizer_broad">Широкий</string>
 
-    <string name="equalizer_focused">Focused</string>
+    <string name="equalizer_focused">Точный</string>
 
-    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
+    <string name="equalizer_broad_footer">Перетащите влево для более тёплого звучания, вправо — для более яркого; вниз — для ослабления средних частот, вверх — для их усиления. Широкий режим изменяет обширные участки спектра.</string>
 
-    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
+    <string name="equalizer_focused_footer">Перетащите влево для более тёплого звучания, вправо — для более яркого; вниз — для ослабления средних частот, вверх — для их усиления. Точный режим воздействует на более узкие участки спектра.</string>
 
-    <string name="equalizer_preset">Preset</string>
+    <string name="equalizer_preset">Предустановка</string>
 
-    <string name="equalizer_bands">Bands</string>
+    <string name="equalizer_bands">Полосы</string>
 
-    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
+    <string name="equalizer_bands_footer">При изменении полосы предустановка отключается, и кривая становится пользовательской.</string>
 
-    <string name="equalizer_reset">Reset all bands</string>
+    <string name="equalizer_reset">Сбросить все полосы</string>
 
-    <string name="equalizer_balance">Balance</string>
+    <string name="equalizer_balance">Баланс</string>
 
-    <string name="equalizer_balance_left">L</string>
+    <string name="equalizer_balance_left">Л</string>
 
-    <string name="equalizer_balance_right">R</string>
+    <string name="equalizer_balance_right">П</string>
 
-    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
+    <string name="equalizer_balance_footer">Смещает звук к одному уху, уменьшая громкость другого канала.</string>
     <string name="equalizer_bitstream_title">Сейчас не работает</string>
     <string name="equalizer_bitstream_subtitle">Этот трек передаётся на выход без декодирования</string>
     <string name="equalizer_bitstream_footer">Эквалайзер работает с декодированным звуком. Этот трек передаётся битстримом, и декодирует его ваше устройство, поэтому здесь нет сэмплов для обработки.</string>
 
-    <string name="system_equalizer">System equalizer</string>
+    <string name="system_equalizer">Системный эквалайзер</string>
 
-    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
+    <string name="system_equalizer_subtitle">Встроенная панель вашего устройства</string>
 
-    <string name="system_equalizer_footer">Runs after Auris\'s, on the whole audio session. Using both applies both.</string>
+    <string name="system_equalizer_footer">Применяется после эквалайзера Auris ко всей аудиосессии. При включении обоих обработка суммируется.</string>
 
-    <string name="eq_preset_flat">Flat</string>
+    <string name="eq_preset_flat">Ровный</string>
 
-    <string name="eq_preset_acoustic">Acoustic</string>
+    <string name="eq_preset_acoustic">Акустика</string>
 
-    <string name="eq_preset_bass_boost">Bass boost</string>
+    <string name="eq_preset_bass_boost">Усиление басов</string>
 
-    <string name="eq_preset_bass_cut">Bass cut</string>
+    <string name="eq_preset_bass_cut">Ослабление басов</string>
 
-    <string name="eq_preset_vocal">Vocal</string>
+    <string name="eq_preset_vocal">Вокал</string>
 
-    <string name="eq_preset_treble_boost">Treble boost</string>
+    <string name="eq_preset_treble_boost">Усиление высоких частот</string>
 
-    <string name="eq_preset_treble_cut">Treble cut</string>
+    <string name="eq_preset_treble_cut">Ослабление высоких частот</string>
 
-    <string name="eq_preset_loudness">Loudness</string>
+    <string name="eq_preset_loudness">Тонкомпенсация</string>
 
-    <string name="eq_preset_spoken_word">Spoken word</string>
+    <string name="eq_preset_spoken_word">Речь</string>
 
-    <string name="eq_preset_electronic">Electronic</string>
+    <string name="eq_preset_electronic">Электронная музыка</string>
 
-    <string name="eq_preset_rock">Rock</string>
+    <string name="eq_preset_rock">Рок</string>
 
-    <string name="eq_preset_hip_hop">Hip-hop</string>
+    <string name="eq_preset_hip_hop">Хип-хоп</string>
 
-    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_preset_jazz">Джаз</string>
 
-    <string name="eq_preset_classical">Classical</string>
+    <string name="eq_preset_classical">Классика</string>
 
-    <string name="eq_preset_small_speakers">Small speakers</string>
+    <string name="eq_preset_small_speakers">Маленькие колонки</string>
 
-    <string name="eq_preset_late_night">Late night</string>
+    <string name="eq_preset_late_night">Поздний вечер</string>
 
-    <string name="eq_preset_custom">Custom</string>
+    <string name="eq_preset_custom">Пользовательский</string>
 
-    <string name="translation_language">Translation language</string>
+    <string name="translation_language">Язык перевода</string>
 
-    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
+    <string name="translation_language_description">Язык, на который кнопка перевода переводит текст песни.</string>
 
-    <string name="translation_language_app_default">App language</string>
+    <string name="translation_language_app_default">Язык приложения</string>
 
-    <string name="translation_language_subtitle">Follows the app language</string>
+    <string name="translation_language_subtitle">Соответствует языку приложения</string>
 
-    <string name="search_languages">Search languages</string>
+    <string name="search_languages">Поиск языков</string>
 
-    <string name="no_languages_match">No languages match</string>
+    <string name="no_languages_match">Языки не найдены</string>
 
 
 
-    <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
+    <string name="audio_pipeline">Аудиотракт</string>
+    <string name="cast_dialog_title">Трансляция</string>
+    <string name="cast_dialog_subtitle">Воспроизводите музыку на Chromecast или колонке с Google Cast</string>
+    <string name="cast_searching">Поиск устройств…</string>
+    <string name="cast_searching_hint">Телефон и приёмник должны быть подключены к одной сети Wi-Fi.</string>
+    <string name="cast_device_connecting">Подключение…</string>
+    <string name="cast_device_connected">Трансляция</string>
+    <string name="cast_stop">Остановить трансляцию</string>
+    <string name="cast_track_unsupported">Этот трек нельзя транслировать</string>
+    <string name="cast_connect_failed">Не удалось подключиться к приёмнику</string>
     <string name="audio_pipeline_subtitle">Путь сигнала в реальном времени, от декодера до выхода</string>
 
-    <string name="pipeline_track_info">Track Info</string>
+    <string name="pipeline_track_info">Сведения о треке</string>
 
-    <string name="pipeline_decoder">Decoder</string>
+    <string name="pipeline_decoder">Декодер</string>
 
-    <string name="pipeline_resampler">Resampler</string>
+    <string name="pipeline_resampler">Ресемплер</string>
 
     <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">Output Device</string>
+    <string name="pipeline_output_device">Устройство вывода</string>
 
-    <string name="pipeline_source">Source</string>
+    <string name="pipeline_source">Источник</string>
 
-    <string name="pipeline_format">Format</string>
+    <string name="pipeline_format">Формат</string>
 
-    <string name="pipeline_bit_depth">Bit Depth</string>
+    <string name="pipeline_bit_depth">Разрядность</string>
 
-    <string name="pipeline_sample_rate">Sample Rate</string>
+    <string name="pipeline_sample_rate">Частота дискретизации</string>
 
-    <string name="pipeline_bitrate">Bitrate</string>
+    <string name="pipeline_bitrate">Битрейт</string>
 
-    <string name="pipeline_channels">Channels</string>
+    <string name="pipeline_channels">Каналы</string>
 
-    <string name="pipeline_decoder_name">Decoder Name</string>
+    <string name="pipeline_decoder_name">Имя декодера</string>
 
-    <string name="pipeline_io_rate">I/O Rate</string>
+    <string name="pipeline_io_rate">Частота ввода/вывода</string>
 
-    <string name="pipeline_type">Type</string>
+    <string name="pipeline_type">Тип</string>
 
-    <string name="pipeline_cutoff">Cutoff</string>
+    <string name="pipeline_cutoff">Частота среза</string>
 
-    <string name="pipeline_quality">Quality</string>
+    <string name="pipeline_quality">Качество</string>
 
-    <string name="pipeline_pcm_format">PCM Format</string>
+    <string name="pipeline_pcm_format">Формат PCM</string>
 
-    <string name="pipeline_eq_preset">EQ Preset</string>
+    <string name="pipeline_eq_preset">Предустановка эквалайзера</string>
 
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
+    <string name="pipeline_stereo_expand">Расширение стерео</string>
 
-    <string name="pipeline_buffers">Buffers</string>
+    <string name="pipeline_buffers">Буферы</string>
 
-    <string name="pipeline_output_api">Output API</string>
+    <string name="pipeline_output_api">API вывода</string>
 
-    <string name="pipeline_device_name">Device Name</string>
+    <string name="pipeline_device_name">Имя устройства</string>
 
 
 
-    <string name="shared_link">Shared link</string>
+    <string name="shared_link">Общая ссылка</string>
 
-    <string name="song_will_play_next">Song will play next</string>
+    <string name="song_will_play_next">Песня будет воспроизведена следующей</string>
 
-    <string name="song_added_to_queue">Song added to queue</string>
+    <string name="song_added_to_queue">Песня добавлена в очередь</string>
     <string name="song_added_to_playlist">Добавлено в плейлист</string>
     <string name="song_already_in_playlist">Уже в плейлисте</string>
     <plurals name="add_to_playlists_count">
@@ -1274,11 +1274,11 @@
     </plurals>
     <string name="party_queue_full">Очередь заполнена (максимум %d песен на вечеринке)</string>
 
-    <string name="paxsenix_api_key">PaxSenix API key</string>
+    <string name="paxsenix_api_key">Ключ API PaxSenix</string>
 
-    <string name="paxsenix_api_key_configured">PaxSenix API key — configured</string>
+    <string name="paxsenix_api_key_configured">Ключ API PaxSenix — настроен</string>
 
-    <string name="paxsenix_api_key_missing">PaxSenix API key — optional, not configured</string>
+    <string name="paxsenix_api_key_missing">Ключ API PaxSenix — необязательный, не настроен</string>
 
 
 
@@ -1307,7 +1307,7 @@
     <string name="clear_song_cache_warning">Все кэшированные треки будут удалены, а папка кэшированных треков опустеет. При следующем воспроизведении они снова будут загружаться потоком.</string>
     <string name="import_spotify">Импорт из Spotify</string>
     <string name="import_spotify_subtitle">Из ссылки на плейлист</string>
-    <string name="local_playlist_subtitle">%1$d треков · На этом устройстве</string>
+    <string name="local_playlist_subtitle">Треков: %1$d · На устройстве</string>
     <string name="lossless_output_permission_denied">Разрешение «Устройства поблизости» выключено</string>
     <string name="lossless_output_permission_denied_detail">Нажмите, чтобы открыть настройки и разрешить «Устройства поблизости» — без него мы не сможем определить ваш кодек Bluetooth</string>
     <string name="recent_album">Недавний альбом</string>
@@ -1335,15 +1335,15 @@
     <string name="spotify_library_subtitle">Ваши плейлисты Spotify</string>
     <string name="spotify_sign_in">Войти через Spotify</string>
     <string name="spotify_track_unavailable">Не удалось найти этот трек на YouTube Music</string>
-    <string name="sing">Sing</string>
-    <string name="sing_title">Sing</string>
-    <string name="sing_subtitle">Turn the lead vocal down and sing over the track</string>
-    <string name="sing_level_percent">Vocals at %1$d%%</string>
-    <string name="sing_full_vocals">Full vocals</string>
-    <string name="sing_no_vocals">No vocals</string>
-    <string name="sing_duet_note">Halfway down keeps the backing vocals while the lead steps back — that middle is the duet mix.</string>
-    <string name="sing_turn_off">Turn off</string>
-    <string name="on">On</string>
+    <string name="sing">Караоке</string>
+    <string name="sing_title">Караоке</string>
+    <string name="sing_subtitle">Уменьшите громкость ведущего вокала и пойте под музыку</string>
+    <string name="sing_level_percent">Громкость вокала: %1$d%%</string>
+    <string name="sing_full_vocals">Полный вокал</string>
+    <string name="sing_no_vocals">Без вокала</string>
+    <string name="sing_duet_note">При среднем уровне ведущий вокал приглушается, а бэк-вокал сохраняется — это режим дуэта.</string>
+    <string name="sing_turn_off">Отключить</string>
+    <string name="on">Вкл.</string>
 
     <string name="ai_generated">Создано ИИ</string>
     <string name="mark_as_ai">Отметить исполнителя как созданного ИИ</string>
@@ -1367,28 +1367,28 @@
     <string name="custom_hires_badge">Значок Hi-Res</string>
     <string name="custom_hires_badge_help">Предпочитает подпись Hi-Res вместо Lossless для потоков высокого разрешения.</string>
     <string name="jamesdsp">DSP</string>
-    <string name="jamesdsp_subtitle">Native DSP engine, running inside Auris</string>
-    <string name="jamesdsp_description">Runs on Auris\'s own playback stream. No root, no session capture, and no effect on other apps.</string>
-    <string name="jamesdsp_unavailable">DSP is not available in this build.</string>
-    <string name="jamesdsp_bass">Bass boost</string>
-    <string name="jamesdsp_stereo">Stereo width</string>
-    <string name="jamesdsp_tube">Tube warmth</string>
-    <string name="jamesdsp_reverb">Reverb</string>
-    <string name="jamesdsp_pregain">Pre-level trim</string>
-    <string name="jamesdsp_limiter">Safety limiter</string>
-    <string name="jamesdsp_limiter_subtitle">Catches peaks at -1 dBFS after boosts</string>
-    <string name="jamesdsp_reset">Reset</string>
-    <string name="jamesdsp_off">Off</string>
-    <string name="jamesdsp_room">Room</string>
-    <string name="jamesdsp_hall">Hall</string>
-    <string name="jamesdsp_large_hall">Large hall</string>
-    <string name="jamesdsp_plate">Plate</string>
-    <string name="jamesdsp_long">Long</string>
-    <string name="jamesdsp_license">DSP is GPL-licensed. Source and notices ship with Auris.</string>
+    <string name="jamesdsp_subtitle">Нативный DSP-движок, работающий внутри Auris</string>
+    <string name="jamesdsp_description">Обрабатывает собственный аудиопоток Auris. Не требует root, не перехватывает аудиосессии и не влияет на другие приложения.</string>
+    <string name="jamesdsp_unavailable">DSP недоступен в этой сборке.</string>
+    <string name="jamesdsp_bass">Усиление басов</string>
+    <string name="jamesdsp_stereo">Ширина стерео</string>
+    <string name="jamesdsp_tube">Ламповое тепло</string>
+    <string name="jamesdsp_reverb">Реверберация</string>
+    <string name="jamesdsp_pregain">Входное усиление</string>
+    <string name="jamesdsp_limiter">Защитный лимитер</string>
+    <string name="jamesdsp_limiter_subtitle">Ограничивает пики на уровне −1 дБFS после усиления</string>
+    <string name="jamesdsp_reset">Сбросить</string>
+    <string name="jamesdsp_off">Выкл.</string>
+    <string name="jamesdsp_room">Комната</string>
+    <string name="jamesdsp_hall">Зал</string>
+    <string name="jamesdsp_large_hall">Большой зал</string>
+    <string name="jamesdsp_plate">Пластинчатая</string>
+    <string name="jamesdsp_long">Длинная</string>
+    <string name="jamesdsp_license">DSP распространяется под лицензией GPL. Исходный код и уведомления включены в Auris.</string>
     <!-- Community links -->
-    <string name="community_title">Auris community</string>
-    <string name="community_subtitle">Report bugs, suggest features, get beta access — join our Discord server!</string>
-    <string name="community_join_discord">Join our Discord</string>
+    <string name="community_title">Сообщество Auris</string>
+    <string name="community_subtitle">Сообщайте об ошибках, предлагайте функции, получайте доступ к бета-версиям — присоединяйтесь к нашему Discord!</string>
+    <string name="community_join_discord">Присоединиться к Discord</string>
     <string name="community_reddit">Reddit</string>
     <string name="add_to_folder">Добавить в папку</string>
     <string name="remove_from_folder">Убрать из папки</string>
@@ -1405,35 +1405,35 @@
     <string name="rename_folder">Переименовать папку</string>
     <string name="delete_folder">Удалить папку</string>
     <string name="delete_folder_confirmation">Удалить «%1$s»? Нажмите ещё раз для подтверждения.</string>
-    <string name="simulated_dolby_atmos">Simulated Dolby Atmos</string>
-    <string name="simulated_dolby_atmos_subtitle">Widens stereo into a simulated surround field (bass stays centered).</string>
-    <string name="unsupported_dolby_atmos">Dolby Atmos for unsupported devices</string>
-    <string name="unsupported_dolby_atmos_subtitle">Uses CPU decoding on devices without hardware Dolby support. This will drain your battery.</string>
-    <string name="unsupported_dolby_atmos_warning">This uses software decoding for Dolby Atmos because your device has no hardware Dolby decoder. It will drain your battery, especially during long playback. Keep it off to save battery.</string>
-    <string name="unsupported_dolby_atmos_enable">Enable</string>
-    <string name="podcast_episodes_loading">Loading episodes…</string>
-    <string name="podcast_episodes_empty">No episodes in this feed.</string>
-    <string name="media_listened">Listened</string>
-    <string name="media_resume">Resume %1$s</string>
-    <string name="podcasts">Podcasts</string>
-    <string name="liquid_glass_haptics">Liquid glass haptics</string>
-    <string name="liquid_glass_haptics_subtitle">Haptic buzz on glass nav, toggles, sliders and menus</string>
-    <string name="settings_categories">Categories</string>
-    <string name="settings_home_order">Home shelves</string>
-    <string name="settings_category_account">Account &amp; social</string>
-    <string name="settings_category_audio">Audio quality</string>
-    <string name="settings_category_playback">Playback</string>
-    <string name="settings_category_downloads">Downloads</string>
-    <string name="settings_category_now_playing">Now Playing</string>
-    <string name="settings_category_home_library">Home &amp; library</string>
-    <string name="settings_category_appearance">Appearance</string>
-    <string name="settings_category_performance">Performance</string>
-    <string name="settings_category_storage">Storage</string>
-    <string name="settings_category_data">Your data</string>
-    <string name="settings_category_language">Language</string>
-    <string name="settings_category_advanced">Advanced</string>
-    <string name="settings_category_support">Support</string>
-    <string name="settings_category_subtitle">Everything to do with this part of the app</string>
+    <string name="simulated_dolby_atmos">Имитация Dolby Atmos</string>
+    <string name="simulated_dolby_atmos_subtitle">Расширяет стерео, имитируя объёмное звучание (бас остаётся по центру).</string>
+    <string name="unsupported_dolby_atmos">Dolby Atmos для неподдерживаемых устройств</string>
+    <string name="unsupported_dolby_atmos_subtitle">Использует программное декодирование на устройствах без аппаратной поддержки Dolby. Увеличивает расход заряда батареи.</string>
+    <string name="unsupported_dolby_atmos_warning">Используется программное декодирование Dolby Atmos, так как на вашем устройстве нет аппаратного декодера Dolby. Это увеличит расход заряда батареи, особенно при длительном прослушивании. Для экономии заряда оставьте функцию выключенной.</string>
+    <string name="unsupported_dolby_atmos_enable">Включить</string>
+    <string name="podcast_episodes_loading">Загрузка выпусков…</string>
+    <string name="podcast_episodes_empty">В этой ленте нет выпусков.</string>
+    <string name="media_listened">Прослушано</string>
+    <string name="media_resume">Продолжить: %1$s</string>
+    <string name="podcasts">Подкасты</string>
+    <string name="liquid_glass_haptics">Виброотклик Liquid Glass</string>
+    <string name="liquid_glass_haptics_subtitle">Виброотклик при использовании стеклянной навигации, переключателей, ползунков и меню</string>
+    <string name="settings_categories">Категории</string>
+    <string name="settings_home_order">Разделы главной страницы</string>
+    <string name="settings_category_account">Аккаунт и соцсети</string>
+    <string name="settings_category_audio">Качество звука</string>
+    <string name="settings_category_playback">Воспроизведение</string>
+    <string name="settings_category_downloads">Загрузки</string>
+    <string name="settings_category_now_playing">Сейчас играет</string>
+    <string name="settings_category_home_library">Главная и медиатека</string>
+    <string name="settings_category_appearance">Внешний вид</string>
+    <string name="settings_category_performance">Производительность</string>
+    <string name="settings_category_storage">Хранилище</string>
+    <string name="settings_category_data">Ваши данные</string>
+    <string name="settings_category_language">Язык</string>
+    <string name="settings_category_advanced">Дополнительно</string>
+    <string name="settings_category_support">Поддержка</string>
+    <string name="settings_category_subtitle">Все настройки этого раздела приложения</string>
     <string name="quick_picks">Быстрый выбор</string>
     <string name="quick_picks_subtitle">Подобрано для вас, обновляется каждый день</string>
     <string name="quick_picks_offline_subtitle">Воспроизведение того, что есть на устройстве</string>
@@ -1446,7 +1446,7 @@
     <string name="home_provider_youtube">YouTube Music</string>
     <string name="home_provider_spotify_subtitle">Собственная главная и каталог Spotify. Если вы вошли в аккаунт, Flow также берёт то, что вы слушаете там.</string>
     <string name="home_provider_youtube_subtitle">Собственная главная и каталог YouTube Music, а также его лента для Flow.</string>
-    <string name="home_provider_restart">Auris will restart to apply this.</string>
+    <string name="home_provider_restart">Auris перезапустится, чтобы применить изменения.</string>
     <string name="upgrade_quality_started">Ищется лучшая копия…</string>
     <string name="upgrade_quality_offline">Включён офлайн-режим — для улучшения нужен интернет</string>
     <string name="upgrade_quality_cooldown">Только что попробовали — подождите немного</string>
@@ -1469,265 +1469,277 @@
     <string name="auris_pass_unnamed">Слушатель Auris</string>
     <string name="custom_lyrics_buttons">Кнопки панели текста</string>
     <string name="custom_lyrics_source">Строка источника текста</string>
-    <string name="settings_category_podcasts">Podcasts</string>
-    <string name="spotify_use_spdc_token">Use an sp_dc token instead</string>
-    <string name="music_catalogue">Music catalogue</string>
-    <string name="music_catalogue_row">Spotify or YouTube Music</string>
-    <string name="music_catalogue_row_subtitle">Where Home and Search come from</string>
-    <string name="image_cache_clear_failed">Couldn’t clear the image cache: %1$s</string>
-    <string name="announcement_ok">OK</string>
-    <string name="announcement_learn_more">Learn More</string>
-    <string name="offline_mode">Offline mode</string>
-    <string name="sing_method_original">Classic</string>
-    <string name="sing_method_band">Band</string>
-    <string name="sing_method_gate">Smart</string>
-    <string name="sing_method_original_note">The plain centre cut, from the first version. Fastest and cleanest on an old recording; takes the kick and snare with the vocal on anything modern.</string>
-    <string name="sing_method_band_note">Cuts only 150 Hz to 10 kHz and lets drum hits through. Leaves a faint thinning from the crossover phase.</string>
-    <string name="sing_method_gate_note">The same band, rebuilt as a true bandpass, with a voice detector that leaves instrumentals alone and side makeup that replaces the removed energy.</string>
-    <string name="offline_mode_detected">No connection</string>
-    <string name="offline_mode_subtitle">Play downloaded files only. Stays on until you turn it off.</string>
-    <string name="seamless_quality_upgrades">Seamless quality upgrades</string>
-    <string name="seamless_quality_upgrades_subtitle">Blend into lossless when a better copy of the playing song is found</string>
-    <string name="enable_seamless_upgrades_title">Enable seamless quality upgrades?</string>
-    <string name="enable_seamless_upgrades_confirmation">Auris will start the better copy on a second decoder and blend the last two seconds instead of briefly pausing. If the two recordings come from different masters, the overlap can sound doubled or phased. The extra decoder also costs a little CPU for those two seconds. This is off by default; leave it off if you would rather keep the plain, silent swap.</string>
-    <string name="glass_performance">Better Performance for Glass</string>
-    <string name="glass_performance_subtitle">Frosts the glass instead of refracting it; the blur, tint and rim stay, the lens shader is skipped. Turn off to switch back to Liquid Glass.</string>
-    <string name="folding_nav_bar">Folding nav bar</string>
-    <string name="folding_nav_bar_subtitle">Convx-style bar that folds into a single row and searches inline. Off restores the previous glass bar.</string>
-    <string name="show_flow_on_home">Show Flow on Home</string>
-    <string name="show_flow_on_home_subtitle">Adds the Flow card to the top of Home. Quick Picks and the rest of the feed stay put.</string>
-    <string name="high_performance_mode_subtitle">Asks for the screen\'s own refresh rate and keeps the glass cheap</string>
-    <string name="discord_button_link">Link (empty keeps the default page)</string>
+    <string name="settings_category_podcasts">Подкасты</string>
+    <string name="spotify_use_spdc_token">Использовать токен sp_dc</string>
+    <string name="music_catalogue">Музыкальный каталог</string>
+    <string name="music_catalogue_row">Spotify или YouTube Music</string>
+    <string name="music_catalogue_row_subtitle">Источник контента главной страницы и поиска</string>
+    <string name="image_cache_clear_failed">Не удалось очистить кэш изображений: %1$s</string>
+    <string name="announcement_ok">ОК</string>
+    <string name="announcement_learn_more">Подробнее</string>
+    <string name="offline_mode">Офлайн-режим</string>
+    <string name="sing_method_original">Классический</string>
+    <string name="sing_method_band">Полосовой</string>
+    <string name="sing_method_gate">Умный</string>
+    <string name="sing_method_original_note">Обычное подавление центрального канала из первой версии. Самый быстрый и чистый вариант для старых записей; в современных записях вместе с вокалом подавляет бочку и малый барабан.</string>
+    <string name="sing_method_band_note">Подавляет только частоты от 150 Гц до 10 кГц, сохраняя удары барабанов. Фазовый сдвиг кроссовера слегка ослабляет звучание.</string>
+    <string name="sing_method_gate_note">Тот же диапазон с полноценным полосовым фильтром, детектором голоса, сохраняющим инструментальную музыку, и компенсацией уровня боковых каналов.</string>
+    <string name="offline_mode_detected">Нет подключения</string>
+    <string name="offline_mode_subtitle">Воспроизводить только скачанные файлы. Остаётся включённым, пока вы не отключите режим.</string>
+    <string name="seamless_quality_upgrades">Плавное повышение качества</string>
+    <string name="seamless_quality_upgrades_subtitle">Плавный переход к звуку без потерь, если найдена более качественная версия песни</string>
+    <string name="enable_seamless_upgrades_title">Включить плавное повышение качества?</string>
+    <string name="enable_seamless_upgrades_confirmation">Auris запустит улучшенную версию на втором декодере и плавно смешает записи в течение двух секунд вместо короткой паузы. Если записи сделаны с разных мастеров, наложение может вызвать эффект удвоения или фазового сдвига. Второй декодер также немного увеличит нагрузку на процессор на эти две секунды. По умолчанию функция выключена; оставьте её выключенной, если предпочитаете обычное незаметное переключение.</string>
+    <string name="glass_performance">Повышенная производительность стеклянных эффектов</string>
+    <string name="glass_performance_subtitle">Матовое стекло вместо преломления: размытие, оттенок и контур сохраняются, но шейдер линзы отключается. Выключите, чтобы вернуть Liquid Glass.</string>
+    <string name="folding_nav_bar">Сворачиваемая панель навигации</string>
+    <string name="folding_nav_bar_subtitle">Панель в стиле Convx сворачивается в одну строку и позволяет искать прямо в ней. При отключении возвращается прежняя стеклянная панель.</string>
+    <string name="show_flow_on_home">Показывать Flow на главной</string>
+    <string name="show_flow_on_home_subtitle">Добавляет карточку Flow в начало главной страницы. Быстрые рекомендации и остальная лента остаются на месте.</string>
+    <string name="high_performance_mode_subtitle">Использует собственную частоту обновления экрана и снижает нагрузку от стеклянных эффектов</string>
+    <string name="discord_button_link">Ссылка (оставьте пустой для страницы по умолчанию)</string>
     <string name="discord_button_link_placeholder">https://…</string>
-    <string name="offline_download_refusal">Offline mode is on, so nothing can be downloaded. Turn it off in Settings.</string>
+    <string name="offline_download_refusal">Включён офлайн-режим, поэтому загрузка недоступна. Отключите его в настройках.</string>
     <plurals name="add_tracks_to_playlists_count">
-        <item quantity="one">Add %1$d track to %2$d playlists</item>
-        <item quantity="other">Add %1$d tracks to %2$d playlists</item>
+        <item quantity="one">Добавить %1$d трек. Плейлистов: %2$d</item>
+        <item quantity="few">Добавить %1$d трека. Плейлистов: %2$d</item>
+        <item quantity="many">Добавить %1$d треков. Плейлистов: %2$d</item>
+        <item quantity="other">Добавить %1$d трека. Плейлистов: %2$d</item>
     </plurals>
     <plurals name="added_tracks_to_playlists_notice">
-        <item quantity="one">Added %1$d track to %2$d playlists</item>
-        <item quantity="other">Added %1$d tracks to %2$d playlists</item>
+        <item quantity="one">Добавлено %1$d трек. Плейлистов: %2$d</item>
+        <item quantity="few">Добавлено %1$d трека. Плейлистов: %2$d</item>
+        <item quantity="many">Добавлено %1$d треков. Плейлистов: %2$d</item>
+        <item quantity="other">Добавлено %1$d трека. Плейлистов: %2$d</item>
     </plurals>
-    <string name="concurrent_downloads">Simultaneous downloads</string>
-    <string name="concurrent_downloads_subtitle">How many tracks are fetched at the same time</string>
+    <string name="concurrent_downloads">Одновременные загрузки</string>
+    <string name="concurrent_downloads_subtitle">Количество треков, загружаемых одновременно</string>
     <string name="flow">Flow</string>
-    <string name="flow_subtitle">Your personal soundtrack</string>
-    <string name="flow_started">Flow started</string>
-    <string name="flow_locked_title">Flow unlocks at 16 favorites</string>
-    <string name="flow_locked_subtitle">Like %1$d more to start your endless mix</string>
-    <string name="flow_temp_playlist">Flow · temporary</string>
-    <string name="flow_growing">Growing as you listen</string>
-    <string name="flow_save">Save Flow</string>
-    <string name="flow_saved">Flow saved to playlists</string>
-    <string name="flow_save_failed">Couldn\'t save Flow</string>
-    <string name="flow_moods">Moods</string>
-    <string name="flow_tuner">Flow Tuner</string>
-    <string name="flow_discovery">Discovery</string>
-    <string name="flow_discovery_subtitle">More fresh finds vs favorites</string>
-    <string name="flow_favorites">Favorites</string>
-    <string name="flow_favorites_subtitle">Weight of liked tracks in the mix</string>
-    <string name="flow_genres">Genres in my Flow</string>
-    <string name="flow_genres_more">Show %1$d more</string>
-    <string name="flow_genres_fewer">Show fewer</string>
-    <string name="flow_banned">Banned from Flow</string>
-    <string name="flow_empty_banned">Nothing banned — hold a track to ban it from Flow</string>
-    <string name="flow_apply">Apply &amp; rebuild</string>
-    <string name="flow_save_title">Save Flow</string>
-    <string name="flow_mix_title">In this mix · %1$d</string>
-    <string name="flow_temp_count">%1$d tracks · %2$s mood · temporary</string>
-    <string name="flow_temp_meta">%1$d tracks · temporary</string>
-    <string name="flow_new_mix">New mix</string>
-    <string name="flow_memory">Memory</string>
-    <string name="flow_memory_subtitle">All-time likes vs what you have been playing lately</string>
-    <string name="flow_similar_liked">Similar liked songs</string>
-    <string name="flow_similar_liked_subtitle">Use the songs you liked to find more like them</string>
-    <string name="flow_alltime">All-time</string>
-    <string name="flow_recent">Recent</string>
-    <string name="flow_rebuilding">Rebuilding Flow…</string>
-    <string name="flow_personal">Personal</string>
-    <string name="flow_adventurous">Adventurous</string>
-    <string name="support">Support</string>
-    <string name="support_kushagra_kofi">Tip kushagra on Ko-fi</string>
-    <string name="support_kushagra_subtitle">The original author, whose app Auris is built on</string>
-    <string name="support_donate_subtitle">Tap an address to copy it</string>
-    <string name="copy_address">Copy address</string>
-    <string name="address_copied">Address copied</string>
-    <string name="app_ui">Interface</string>
-    <string name="app_ui_subtitle">Auris modern UI or Classipod click-wheel UI</string>
-    <string name="save_cover_art">Save cover art</string>
-    <string name="cover_saved">Saved %1$s</string>
-    <string name="cover_save_failed">Couldn\'t save cover art</string>
-    <string name="diagnostics">Diagnostics</string>
-    <string name="diagnostics_footer">Recent source errors, newest last. Nothing leaves the device unless you copy it.</string>
-    <string name="diagnostics_empty">No errors recorded yet. Play something first — failures land here.</string>
-    <string name="diagnostics_refresh">Refresh</string>
-    <string name="blocked_artists">Blocked artists</string>
-    <string name="blocked_artists_subtitle">Hidden from search, Flow, Home and recommendations</string>
-    <string name="blocked_artists_count">%1$d hidden</string>
-    <string name="blocked_artists_search">Search blocked artists</string>
-    <string name="blocked_artists_empty">No blocked artists yet. Hide an artist from the menu on its page.</string>
-    <string name="unblock">Unblock</string>
-    <string name="unblocked_artist">Unblocked %1$s</string>
-    <string name="hide_artist">Hide artist</string>
-    <string name="singles_eps">Singles &amp; EPs</string>
-    <string name="customization">Customization</string>
-    <string name="custom_preview_title">Song title</string>
-    <string name="custom_preview_artist">Artist</string>
-    <string name="custom_preview_lyric">The line being sung right now</string>
-    <string name="custom_fonts">Fonts</string>
-    <string name="custom_fonts_help">The face the whole app is set in. A face of your own can be any font file on this device.</string>
-    <string name="font_default">Default (SF Pro)</string>
-    <string name="font_system">System</string>
-    <string name="font_serif">Serif</string>
-    <string name="font_rounded">Rounded</string>
-    <string name="font_custom">Your own font…</string>
-    <string name="custom_script_fonts">Arabic and Urdu faces</string>
-    <string name="custom_script_fonts_help">Arabic is set in a naskh face and Urdu in a nastaliq one, so both read as the scripts they are written in</string>
-    <string name="custom_motion">Motion</string>
-    <string name="custom_motion_help">What moves, what does not, and what the glass costs.</string>
-    <string name="customization_subtitle">Colours, Home order and the interface shell</string>
-    <string name="custom_now_playing">Now Playing</string>
-    <string name="custom_home">Home</string>
-    <string name="custom_library">Library</string>
-    <string name="custom_theme">Theme</string>
-    <string name="custom_now_playing_help">Leave a role on Automatic to follow the artwork: ink uses the cover\'s secondary colour, nudged brighter or darker to stay legible. Colours picked here apply only to the player.</string>
-    <string name="custom_buttons">Buttons, icons and controls</string>
-    <string name="custom_seekbar">Seek bar and volume bar</string>
-    <string name="custom_text">Song title and artist</string>
-    <string name="custom_lyrics">Lyric line</string>
-    <string name="custom_text_glow">Text glow</string>
-    <string name="custom_text_glow_help">Soft bloom behind lyrics and the shadow behind player text. Turn it off for flat, crisp type.</string>
-    <string name="custom_now_playing_lyrics">Lyric line</string>
-    <string name="custom_now_playing_lyrics_help">Shows the current lyric above the player controls. Turn it off for a cleaner, minimal player.</string>
-    <string name="custom_recent">Recent colours</string>
-    <string name="custom_reset_colors">Reset all player colours</string>
-    <string name="perf_save_log_failed">Couldn’t save the performance log: %1$s</string>
-    <string name="custom_use_artwork">Use artwork</string>
-    <string name="custom_home_help">Move the shelves into the order you want — the feed is built in it, so a row at the top is loaded at the top. The eye takes a shelf off the page without losing it.</string>
-    <string name="custom_home_empty">More Home categories appear here once the feed has loaded.</string>
-    <string name="custom_reset_order">Reset to YouTube\'s order</string>
-    <string name="custom_library_help">How the Library presents its shelves.</string>
-    <string name="custom_library_sort">Show-all order</string>
-    <string name="custom_show_replay">Replay cards in Library</string>
-    <string name="show_replay_on_home">Replay card on Home</string>
-    <string name="show_replay_on_home_subtitle">Shows the Replay card in the top row of Home. Replay itself is untouched.</string>
-    <string name="custom_hide_shelf">Hide this shelf</string>
-    <string name="custom_show_shelf">Show this shelf</string>
-    <string name="custom_show_replay_subtitle">Show your listening-history cards above the shelves</string>
-    <string name="custom_theme_help">Switch between the Auris and Classipod shells, and pick a light or dark theme.</string>
-    <string name="change">Change</string>
-    <string name="sort_title_asc">Title A–Z</string>
-    <string name="sort_title_desc">Title Z–A</string>
-    <string name="block_ai_music">Never play AI music</string>
-    <string name="block_ai_music_subtitle">Hides and skips tracks by acts you mark as AI, plus anything YouTube labels itself</string>
-    <string name="spotify_monthly_listeners">Spotify · %1$s monthly listeners</string>
-    <string name="spotify_followers">Spotify · %1$s followers</string>
-    <string name="audiobooks">Audiobooks</string>
-    <string name="audiobooks_subtitle">Public-domain books, read aloud</string>
-    <string name="audiobooks_search_hint">Search books</string>
-    <string name="audiobooks_empty">No books found.</string>
-    <string name="audiobooks_loading">Loading books…</string>
-    <string name="audiobook_chapters">Chapters</string>
-    <string name="audiobook_no_chapters">No chapters found for this book.</string>
-    <string name="audiobook_chapter_count">%1$d chapters</string>
-    <string name="audiobook_read_by">Read by %1$s</string>
-    <string name="download_all_episodes">Download every episode</string>
-    <string name="download_whole_book">Download the whole book</string>
-    <string name="download_episodes_confirm">Download %1$d episodes?</string>
-    <string name="download_book_confirm">Download %1$d chapters?</string>
-    <string name="download_episodes_started">Downloading %1$d episodes</string>
-    <string name="download_book_started">Downloading %1$d chapters</string>
-    <string name="download_episode">Download episode</string>
-    <string name="smart_download">Smart download</string>
-    <string name="smart_download_cover">This one and the next few</string>
-    <string name="like_episode">Like episode</string>
-    <string name="unlike_episode">Unlike episode</string>
-    <string name="add_to_episodes_for_later">Add to “Episodes for later”</string>
-    <string name="remove_from_episodes_for_later">Remove from “Episodes for later”</string>
-    <string name="remove_from_continue_listening">Remove from “Continue listening”</string>
-    <string name="episode_options">Episode options</string>
-    <string name="smart_download_started">Downloading %1$d episodes</string>
-    <string name="continue_listening">Continue listening</string>
-    <string name="search_continue_listening">Search episodes or shows</string>
-    <string name="continue_listening_empty">Nothing played yet.</string>
-    <string name="continue_listening_removed">Removed from Continue listening</string>
-    <string name="podcasts_enabled_subtitle">Turn off the tab, the shelves and the search filter. Downloads already on the device stay.</string>
-    <string name="hide_status_bar_in_player">Hide status bar in player</string>
-    <string name="hide_status_bar_in_player_subtitle">Hides the clock, battery and notification icons while the main player is open</string>
+    <string name="flow_subtitle">Ваш персональный саундтрек</string>
+    <string name="flow_started">Flow запущен</string>
+    <string name="flow_locked_title">Flow доступен после 16 понравившихся треков</string>
+    <string name="flow_locked_subtitle">Отметьте ещё %1$d, чтобы запустить бесконечный микс</string>
+    <string name="flow_temp_playlist">Flow · временный</string>
+    <string name="flow_growing">Пополняется во время прослушивания</string>
+    <string name="flow_save">Сохранить Flow</string>
+    <string name="flow_saved">Flow сохранён в плейлистах</string>
+    <string name="flow_save_failed">Не удалось сохранить Flow</string>
+    <string name="flow_moods">Настроения</string>
+    <string name="flow_tuner">Настройка Flow</string>
+    <string name="flow_discovery">Открытия</string>
+    <string name="flow_discovery_subtitle">Больше новых находок или избранных треков</string>
+    <string name="flow_favorites">Избранное</string>
+    <string name="flow_favorites_subtitle">Доля понравившихся треков в миксе</string>
+    <string name="flow_genres">Жанры в моём Flow</string>
+    <string name="flow_genres_more">Показать ещё %1$d</string>
+    <string name="flow_genres_fewer">Показать меньше</string>
+    <string name="flow_banned">Исключено из Flow</string>
+    <string name="flow_empty_banned">Пока ничего не исключено — удерживайте трек, чтобы исключить его из Flow</string>
+    <string name="flow_apply">Применить и обновить</string>
+    <string name="flow_save_title">Сохранить Flow</string>
+    <string name="flow_mix_title">В этом миксе · %1$d</string>
+    <string name="flow_temp_count">%1$d треков · настроение: %2$s · временный</string>
+    <string name="flow_temp_meta">%1$d треков · временный</string>
+    <string name="flow_new_mix">Новый микс</string>
+    <string name="flow_memory">Память</string>
+    <string name="flow_memory_subtitle">Все понравившиеся песни или недавние прослушивания</string>
+    <string name="flow_similar_liked">Похожие понравившиеся песни</string>
+    <string name="flow_similar_liked_subtitle">Использовать понравившиеся песни для поиска похожих</string>
+    <string name="flow_alltime">За всё время</string>
+    <string name="flow_recent">Недавние</string>
+    <string name="flow_rebuilding">Обновление Flow…</string>
+    <string name="flow_personal">Персональный</string>
+    <string name="flow_adventurous">Экспериментальный</string>
+    <string name="support">Поддержка</string>
+    <string name="support_kushagra_kofi">Поддержать kushagra на Ko-fi</string>
+    <string name="support_kushagra_subtitle">Автор исходного приложения, на котором основан Auris</string>
+    <string name="support_donate_subtitle">Нажмите на адрес, чтобы скопировать</string>
+    <string name="copy_address">Копировать адрес</string>
+    <string name="address_copied">Адрес скопирован</string>
+    <string name="app_ui">Интерфейс</string>
+    <string name="app_ui_subtitle">Современный интерфейс Auris или интерфейс Classipod с колесом управления</string>
+    <string name="save_cover_art">Сохранить обложку</string>
+    <string name="cover_saved">Сохранено: %1$s</string>
+    <string name="cover_save_failed">Не удалось сохранить обложку</string>
+    <string name="diagnostics">Диагностика</string>
+    <string name="diagnostics_footer">Недавние ошибки источников, новые в конце. Данные остаются на устройстве, пока вы сами их не скопируете.</string>
+    <string name="diagnostics_empty">Ошибок пока нет. Включите музыку — здесь появятся возможные сбои.</string>
+    <string name="diagnostics_refresh">Обновить</string>
+    <string name="blocked_artists">Заблокированные исполнители</string>
+    <string name="blocked_artists_subtitle">Скрыты из поиска, Flow, главной страницы и рекомендаций</string>
+    <string name="blocked_artists_count">Скрыто: %1$d</string>
+    <string name="blocked_artists_search">Поиск заблокированных исполнителей</string>
+    <string name="blocked_artists_empty">Заблокированных исполнителей пока нет. Скройте исполнителя через меню на его странице.</string>
+    <string name="unblock">Разблокировать</string>
+    <string name="unblocked_artist">Разблокирован: %1$s</string>
+    <string name="hide_artist">Скрыть исполнителя</string>
+    <string name="singles_eps">Синглы и мини-альбомы</string>
+    <string name="customization">Персонализация</string>
+    <string name="custom_preview_title">Название песни</string>
+    <string name="custom_preview_artist">Исполнитель</string>
+    <string name="custom_preview_lyric">Строка, которая звучит сейчас</string>
+    <string name="custom_fonts">Шрифты</string>
+    <string name="custom_fonts_help">Шрифт всего приложения. Можно выбрать любой файл шрифта на этом устройстве.</string>
+    <string name="font_default">По умолчанию (SF Pro)</string>
+    <string name="font_system">Системный</string>
+    <string name="font_serif">С засечками</string>
+    <string name="font_rounded">Скруглённый</string>
+    <string name="font_custom">Свой шрифт…</string>
+    <string name="custom_script_fonts">Арабские шрифты и шрифты урду</string>
+    <string name="custom_script_fonts_help">Для арабского используется шрифт насх, для урду — насталик, чтобы оба языка отображались в привычном начертании</string>
+    <string name="custom_motion">Анимации</string>
+    <string name="custom_motion_help">Что движется, что остаётся неподвижным и какова нагрузка от стеклянных эффектов.</string>
+    <string name="customization_subtitle">Цвета, порядок разделов главной и оформление интерфейса</string>
+    <string name="custom_now_playing">Сейчас играет</string>
+    <string name="custom_home">Главная</string>
+    <string name="custom_library">Медиатека</string>
+    <string name="custom_theme">Тема</string>
+    <string name="custom_now_playing_help">Оставьте параметр в режиме «Автоматически», чтобы цвет следовал за обложкой: цвет текста берётся из её дополнительного цвета и корректируется для читаемости. Выбранные здесь цвета действуют только в плеере.</string>
+    <string name="custom_buttons">Кнопки, значки и элементы управления</string>
+    <string name="custom_seekbar">Полосы перемотки и громкости</string>
+    <string name="custom_text">Название песни и исполнитель</string>
+    <string name="custom_lyrics">Строка песни</string>
+    <string name="custom_text_glow">Свечение текста</string>
+    <string name="custom_text_glow_help">Мягкое свечение за текстом песни и тень за надписями плеера. Отключите для чёткого плоского текста.</string>
+    <string name="custom_now_playing_lyrics">Строка песни</string>
+    <string name="custom_now_playing_lyrics_help">Показывает текущую строку песни над элементами управления. Отключите для более минималистичного плеера.</string>
+    <string name="custom_recent">Недавние цвета</string>
+    <string name="custom_reset_colors">Сбросить все цвета плеера</string>
+    <string name="perf_save_log_failed">Не удалось сохранить журнал производительности: %1$s</string>
+    <string name="custom_use_artwork">Использовать цвета обложки</string>
+    <string name="custom_home_help">Расположите разделы в нужном порядке — лента загружается в этом порядке. Значок глаза скрывает раздел, не удаляя его.</string>
+    <string name="custom_home_empty">Другие категории главной страницы появятся здесь после загрузки ленты.</string>
+    <string name="custom_reset_order">Восстановить порядок YouTube</string>
+    <string name="custom_library_help">Настройте отображение разделов медиатеки.</string>
+    <string name="custom_library_sort">Порядок раздела «Показать все»</string>
+    <string name="custom_show_replay">Карточки итогов в медиатеке</string>
+    <string name="show_replay_on_home">Карточка итогов на главной</string>
+    <string name="show_replay_on_home_subtitle">Показывает карточку итогов в верхнем ряду главной страницы. Сами итоги не меняются.</string>
+    <string name="custom_hide_shelf">Скрыть раздел</string>
+    <string name="custom_show_shelf">Показать раздел</string>
+    <string name="custom_show_replay_subtitle">Показывает карточки истории прослушивания над разделами</string>
+    <string name="custom_theme_help">Переключайтесь между интерфейсами Auris и Classipod и выбирайте светлую или тёмную тему.</string>
+    <string name="change">Изменить</string>
+    <string name="sort_title_asc">Название А–Я</string>
+    <string name="sort_title_desc">Название Я–А</string>
+    <string name="block_ai_music">Не воспроизводить музыку ИИ</string>
+    <string name="block_ai_music_subtitle">Скрывает и пропускает треки исполнителей, отмеченных вами как ИИ, и контент, помеченный самим YouTube</string>
+    <string name="spotify_monthly_listeners">Spotify · слушателей в месяц: %1$s</string>
+    <string name="spotify_followers">Spotify · подписчиков: %1$s</string>
+    <string name="audiobooks">Аудиокниги</string>
+    <string name="audiobooks_subtitle">Книги из общественного достояния в аудиоформате</string>
+    <string name="audiobooks_search_hint">Поиск книг</string>
+    <string name="audiobooks_empty">Книги не найдены.</string>
+    <string name="audiobooks_loading">Загрузка книг…</string>
+    <string name="audiobook_chapters">Главы</string>
+    <string name="audiobook_no_chapters">Для этой книги не найдены главы.</string>
+    <string name="audiobook_chapter_count">Глав: %1$d</string>
+    <string name="audiobook_read_by">Читает: %1$s</string>
+    <string name="download_all_episodes">Скачать все выпуски</string>
+    <string name="download_whole_book">Скачать всю книгу</string>
+    <string name="download_episodes_confirm">Скачать выпуски (%1$d)?</string>
+    <string name="download_book_confirm">Скачать главы (%1$d)?</string>
+    <string name="download_episodes_started">Скачивание выпусков: %1$d</string>
+    <string name="download_book_started">Скачивание глав: %1$d</string>
+    <string name="download_episode">Скачать выпуск</string>
+    <string name="smart_download">Умная загрузка</string>
+    <string name="smart_download_cover">Этот и несколько следующих</string>
+    <string name="like_episode">Отметить выпуск как понравившийся</string>
+    <string name="unlike_episode">Убрать отметку «Нравится»</string>
+    <string name="add_to_episodes_for_later">Добавить в «Выпуски на потом»</string>
+    <string name="remove_from_episodes_for_later">Удалить из «Выпуски на потом»</string>
+    <string name="remove_from_continue_listening">Удалить из «Продолжить прослушивание»</string>
+    <string name="episode_options">Параметры выпуска</string>
+    <string name="smart_download_started">Скачивание выпусков: %1$d</string>
+    <string name="continue_listening">Продолжить прослушивание</string>
+    <string name="search_continue_listening">Поиск выпусков или передач</string>
+    <string name="continue_listening_empty">Вы ещё ничего не слушали.</string>
+    <string name="continue_listening_removed">Удалено из «Продолжить прослушивание»</string>
+    <string name="podcasts_enabled_subtitle">Отключает вкладку, разделы и фильтр поиска. Уже скачанные файлы остаются на устройстве.</string>
+    <string name="hide_status_bar_in_player">Скрыть строку состояния в плеере</string>
+    <string name="hide_status_bar_in_player_subtitle">Скрывает часы, заряд батареи и значки уведомлений, пока открыт основной плеер</string>
     <string name="cached_song_partial">Частично</string>
     <string name="remove_from_cache">Удалить из кеша</string>
     <string name="removed_from_cache">Удалено из кеша треков</string>
     <string name="remove_from_history">Удалить из истории</string>
     <string name="remove_from_history_failed">Не удалось удалить из истории</string>
-    <string name="bit_perfect_active">Active</string>
-    <string name="bit_perfect_ready">Ready</string>
-    <string name="bit_perfect_converted">Converted</string>
-    <string name="bit_perfect_waiting">Waiting for a lossless track on a supported output</string>
-    <string name="bit_perfect_path">Path</string>
-    <string name="bit_perfect_path_sheet_subtitle">How bit-perfect output reaches the DAC</string>
-    <string name="bit_perfect_path_auto">Automatic</string>
-    <string name="bit_perfect_path_auto_subtitle">USB DAC: direct driver, then Android 14 mixer</string>
-    <string name="bit_perfect_path_built_in">Built-in DAC</string>
-    <string name="bit_perfect_path_built_in_subtitle">Headphone output opened exclusively (AAudio)</string>
-    <string name="dac_volume">DAC volume</string>
-    <string name="dac_volume_subtitle">Set on the DAC itself; the music is not scaled</string>
-    <string name="convert_for_limited_dac">Convert for lower-spec DACs</string>
-    <string name="convert_for_limited_dac_subtitle">Tracks above the DAC\'s limit play at its best format. Not bit-perfect; marked when used.</string>
-    <string name="bit_perfect_bypassed_footer">Bit-perfect output is ready, so the faded settings are bypassed. They work again when the DAC is unplugged or bit-perfect is off.</string>
-    <string name="community_header">Community</string>
+    <string name="bit_perfect_active">Активно</string>
+    <string name="bit_perfect_ready">Готово</string>
+    <string name="bit_perfect_converted">Преобразовано</string>
+    <string name="bit_perfect_waiting">Ожидание трека без потерь на поддерживаемом аудиовыходе</string>
+    <string name="bit_perfect_path">Путь сигнала</string>
+    <string name="bit_perfect_path_sheet_subtitle">Как сигнал Bit-perfect передаётся на ЦАП</string>
+    <string name="bit_perfect_path_auto">Автоматически</string>
+    <string name="bit_perfect_path_auto_subtitle">USB-ЦАП: прямой драйвер, затем микшер Android 14</string>
+    <string name="bit_perfect_path_built_in">Встроенный ЦАП</string>
+    <string name="bit_perfect_path_built_in_subtitle">Выход на наушники в эксклюзивном режиме (AAudio)</string>
+    <string name="dac_volume">Громкость ЦАП</string>
+    <string name="dac_volume_subtitle">Настраивается на самом ЦАП без изменения уровня аудиосигнала</string>
+    <string name="convert_for_limited_dac">Преобразование для ЦАП с ограниченными возможностями</string>
+    <string name="convert_for_limited_dac_subtitle">Треки, превышающие возможности ЦАП, воспроизводятся в лучшем поддерживаемом формате. Это не Bit-perfect; при использовании отображается отметка.</string>
+    <string name="bit_perfect_bypassed_footer">Вывод Bit-perfect готов, поэтому затемнённые настройки обходятся. Они снова заработают после отключения ЦАП или режима Bit-perfect.</string>
+    <string name="community_header">Сообщество</string>
     <string name="community_discord">Discord</string>
-    <string name="community_discord_subtitle">Bugs, features, beta builds</string>
+    <string name="community_discord_subtitle">Ошибки, функции, бета-версии</string>
     <string name="community_reddit_subtitle">r/BitChordNext</string>
-    <string name="addon_backup_header">Backup</string>
-    <string name="addon_backup_footer">Addons, extensions, their settings and sign-ins, in one file locked with a password you choose. Keep it to restore everything after a reinstall.</string>
-    <string name="export_addons">Export add-ons</string>
-    <string name="export_addons_subtitle">Save them to a password-locked file</string>
-    <string name="import_addons">Import add-ons</string>
-    <string name="import_addons_subtitle">Bring them back from a backup file</string>
-    <string name="addon_backup_export_description">Addons: %1$d · Extensions: %2$d, with their settings and sign-ins.</string>
-    <string name="addon_backup_nothing_to_export">There are no addons or extensions to export yet.</string>
-    <string name="addon_backup_password">Password</string>
-    <string name="addon_backup_confirm_password">Confirm password</string>
-    <string name="addon_backup_show">Show</string>
-    <string name="addon_backup_hide">Hide</string>
-    <string name="addon_backup_password_help">If you forget this password, the file can\'t be opened.</string>
-    <string name="addon_backup_password_short">Use at least %1$d characters.</string>
-    <string name="addon_backup_password_mismatch">The passwords don\'t match.</string>
-    <string name="addon_backup_export_action">Export…</string>
-    <string name="addon_backup_encrypting">Encrypting…</string>
-    <string name="addon_backup_unlocking">Unlocking…</string>
-    <string name="addon_backup_importing">Importing…</string>
-    <string name="addon_backup_exported">Exported %1$d add-ons</string>
-    <string name="addon_backup_export_failed">Couldn\'t save the file. Try another location.</string>
-    <string name="addon_backup_unlock">Unlock</string>
-    <string name="addon_backup_wrong_password">That password doesn\'t open this file.</string>
-    <string name="addon_backup_preview_title">%1$d add-ons in this file</string>
-    <string name="addon_backup_saved_on">Saved %1$s</string>
-    <string name="addon_backup_new">New</string>
-    <string name="addon_backup_already_here">Already here</string>
-    <string name="addon_backup_kind_addon">Addon</string>
-    <string name="addon_backup_kind_extension">Extension</string>
-    <string name="addon_backup_more">%1$d more</string>
-    <string name="addon_backup_more_new">%1$d new</string>
-    <string name="addon_backup_skip_existing">Skip ones already here</string>
-    <string name="addon_backup_skip_existing_detail">Keeps your current settings for them</string>
-    <string name="addon_backup_replace_existing">Replace them</string>
-    <string name="addon_backup_replace_existing_detail">Uses the file\'s settings and sign-ins</string>
-    <string name="addon_backup_import_action">Import %1$d</string>
-    <string name="addon_backup_nothing_new">Nothing new to import</string>
-    <string name="addon_backup_imported">Imported %1$d · skipped %2$d already here</string>
-    <string name="addon_backup_imported_failures">Imported %1$d · %2$d couldn\'t be restored</string>
-    <string name="addon_backup_ok">OK</string>
-    <string name="addon_backup_damaged_title">This file is damaged</string>
-    <string name="addon_backup_damaged_message">It changed after it was saved, or didn\'t finish copying. Export it again from the other device.</string>
-    <string name="addon_backup_not_backup_title">Not an add-ons backup</string>
-    <string name="addon_backup_not_backup_message">Pick a file made with Export add-ons.</string>
-    <string name="addon_backup_newer_title">Needs a newer Auris</string>
-    <string name="addon_backup_newer_message">This file was made by a later version. Update the app, then try again.</string>
-    <string name="addon_backup_too_large_title">File too large</string>
-    <string name="addon_backup_too_large_message">This is far bigger than any add-ons backup, so it wasn\'t opened.</string>
-    <string name="addon_backup_read_failed_title">Couldn\'t open the file</string>
-    <string name="addon_backup_read_failed_message">Check the file is still there and try again.</string>
-    <string name="addon_backup_restore_signins">Restore sign-ins</string>
-    <string name="addon_backup_export_too_large">These add-ons are too large for one backup file.</string>
+    <string name="addon_backup_header">Резервное копирование</string>
+    <string name="addon_backup_footer">Дополнения, расширения, их настройки и данные входа в одном защищённом паролем файле. Сохраните его, чтобы восстановить всё после переустановки.</string>
+    <string name="export_addons">Экспорт дополнений</string>
+    <string name="export_addons_subtitle">Сохранить в защищённый паролем файл</string>
+    <string name="import_addons">Импорт дополнений</string>
+    <string name="import_addons_subtitle">Восстановить из резервной копии</string>
+    <string name="addon_backup_export_description">Дополнения: %1$d · Расширения: %2$d, включая настройки и данные входа.</string>
+    <string name="addon_backup_nothing_to_export">Пока нет дополнений или расширений для экспорта.</string>
+    <string name="addon_backup_password">Пароль</string>
+    <string name="addon_backup_confirm_password">Подтвердите пароль</string>
+    <string name="addon_backup_show">Показать</string>
+    <string name="addon_backup_hide">Скрыть</string>
+    <string name="addon_backup_password_help">Если вы забудете пароль, открыть файл не получится.</string>
+    <string name="addon_backup_password_short">Используйте не менее %1$d символов.</string>
+    <string name="addon_backup_password_mismatch">Пароли не совпадают.</string>
+    <string name="addon_backup_export_action">Экспорт…</string>
+    <string name="addon_backup_encrypting">Шифрование…</string>
+    <string name="addon_backup_unlocking">Разблокировка…</string>
+    <string name="addon_backup_importing">Импорт…</string>
+    <string name="addon_backup_exported">Экспортировано дополнений: %1$d</string>
+    <string name="addon_backup_export_failed">Не удалось сохранить файл. Попробуйте другое место.</string>
+    <string name="addon_backup_unlock">Разблокировать</string>
+    <string name="addon_backup_wrong_password">Этот пароль не подходит для данного файла.</string>
+    <string name="addon_backup_preview_title">Дополнений в файле: %1$d</string>
+    <string name="addon_backup_saved_on">Сохранено: %1$s</string>
+    <string name="addon_backup_new">Новое</string>
+    <string name="addon_backup_already_here">Уже установлено</string>
+    <string name="addon_backup_kind_addon">Дополнение</string>
+    <string name="addon_backup_kind_extension">Расширение</string>
+    <string name="addon_backup_more">Ещё %1$d</string>
+    <string name="addon_backup_more_new">Новых: %1$d</string>
+    <string name="addon_backup_skip_existing">Пропустить уже установленные</string>
+    <string name="addon_backup_skip_existing_detail">Сохранить их текущие настройки</string>
+    <string name="addon_backup_replace_existing">Заменить их</string>
+    <string name="addon_backup_replace_existing_detail">Использовать настройки и данные входа из файла</string>
+    <string name="addon_backup_import_action">Импортировать (%1$d)</string>
+    <string name="addon_backup_nothing_new">Нет новых дополнений для импорта</string>
+    <string name="addon_backup_imported">Импортировано: %1$d · пропущено установленных: %2$d</string>
+    <string name="addon_backup_imported_failures">Импортировано: %1$d · не удалось восстановить: %2$d</string>
+    <string name="addon_backup_ok">ОК</string>
+    <string name="addon_backup_damaged_title">Файл повреждён</string>
+    <string name="addon_backup_damaged_message">Файл изменился после сохранения или был скопирован не полностью. Выполните экспорт заново на другом устройстве.</string>
+    <string name="addon_backup_not_backup_title">Это не резервная копия дополнений</string>
+    <string name="addon_backup_not_backup_message">Выберите файл, созданный через «Экспорт дополнений».</string>
+    <string name="addon_backup_newer_title">Требуется более новая версия Auris</string>
+    <string name="addon_backup_newer_message">Файл создан в более новой версии. Обновите приложение и повторите попытку.</string>
+    <string name="addon_backup_too_large_title">Файл слишком большой</string>
+    <string name="addon_backup_too_large_message">Файл значительно превышает допустимый размер резервной копии дополнений, поэтому он не был открыт.</string>
+    <string name="addon_backup_read_failed_title">Не удалось открыть файл</string>
+    <string name="addon_backup_read_failed_message">Убедитесь, что файл всё ещё существует, и повторите попытку.</string>
+    <string name="addon_backup_restore_signins">Восстановить данные входа</string>
+    <string name="addon_backup_export_too_large">Эти дополнения слишком велики для одного файла резервной копии.</string>
+    <string name="playlist_saved_on_device">Сохраняется на этом устройстве</string>
+    <string name="playlist_location">Куда сохранить плейлист</string>
+    <string name="playlist_youtube_music">YouTube Music</string>
+    <string name="playlist_privacy_private">Личный</string>
+    <string name="playlist_privacy_unlisted">По ссылке</string>
+    <string name="playlist_privacy_public">Публичный</string>
+    <string name="local_playlist_created">Плейлист создан на устройстве</string>
+    <string name="local_playlist_empty">Этот плейлист пуст. Добавьте песни через меню трека.</string>
 </resources>

@@ -1672,7 +1672,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         song: Song,
         onResult: (added: Int, alreadyThere: Int, failed: Int) -> Unit = { _, _, _ -> },
     ) {
-        if (!requireSignIn() || playlists.isEmpty()) return
+        if (playlists.isEmpty()) return
         viewModelScope.launch {
             val outcomes = playlists.map { addOne(it, song) }
             onResult(
@@ -1704,7 +1704,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         onResult: (playlistsAdded: Int, tracksAdded: Int, alreadyThere: Int, failed: Int) -> Unit =
             { _, _, _, _ -> },
     ) {
-        if (!requireSignIn() || playlists.isEmpty() || songs.isEmpty()) return
+        if (playlists.isEmpty() || songs.isEmpty()) return
         viewModelScope.launch {
             val outcomes = playlists.map { addReleaseTo(it, songs) }
             onResult(
@@ -1720,6 +1720,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * Files a release into one playlist, and says how many tracks went in.
      */
     private suspend fun addReleaseTo(playlist: UserPlaylist, songs: List<Song>): Pair<AddOutcome, Int> {
+        if (playlist.browseId.startsWith("local:playlist:")) {
+            val count = com.music.bitchord.data.spotify.LocalPlaylistStore.addSongs(playlist.browseId, songs)
+                ?: return AddOutcome.FAILED to 0
+            if (count > 0) reloadLocalDetail(playlist.browseId)
+            return (if (count > 0) AddOutcome.ADDED else AddOutcome.ALREADY_THERE) to count
+        }
+        if (!authStore.isSignedIn) return AddOutcome.FAILED to 0
         val openSongs = (_detailStack.value.firstOrNull { it.browseId == playlist.browseId }
             ?.songs as? UiState.Success)?.data
         val known = openSongs
@@ -1757,6 +1764,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun addOne(playlist: UserPlaylist, song: Song): AddOutcome {
+        if (playlist.browseId.startsWith("local:playlist:")) return addReleaseTo(playlist, listOf(song)).first
+        if (!authStore.isSignedIn) return AddOutcome.FAILED
         val openSongs = (_detailStack.value.firstOrNull { it.browseId == playlist.browseId }
             ?.songs as? UiState.Success)?.data
         val known = openSongs
@@ -1813,7 +1822,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         // surfaces that draw it leave a blank one out, so an
                         // unseeded playlist gets a card of just its name rather
                         // than a guess at what the feed will call it.
-                        subtitle = if (song != null) "1 song" else "",
+                        subtitle = if (song != null) getApplication<Application>().resources.getQuantityString(R.plurals.song_count_plural, 1, 1) else "",
                         thumbnailUrl = song?.thumbnailUrl,
                     )
                     // Drawn from what was just sent rather than waited for: the
@@ -1868,7 +1877,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         val created = UserPlaylist(
                             playlistId = playlistId,
                             title = name,
-                            subtitle = "${videoIds.size} songs",
+                            subtitle = getApplication<Application>().resources.getQuantityString(R.plurals.song_count_plural, videoIds.size, videoIds.size),
                             thumbnailUrl = null,
                         )
                         _playlists.value = listOf(created) +
@@ -2050,6 +2059,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * see [YtMusicRepository.playlistEntries] for why not the open page's list.
      */
     fun loadPlaylistEntries(playlist: UserPlaylist, onResult: (Result<List<Song>>) -> Unit) {
+        if (playlist.browseId.startsWith("local:playlist:")) {
+            val local = com.music.bitchord.data.spotify.LocalPlaylistStore.getPlaylist(playlist.browseId)
+                ?: return onResult(Result.failure(IllegalStateException("Local playlist not found")))
+            return onResult(Result.success(local.songs.mapIndexed { index, song ->
+                song.copy(setVideoId = "local-entry:$index")
+            }))
+        }
         if (!requireSignIn()) return onResult(Result.failure(IllegalStateException("signed out")))
         viewModelScope.launch {
             onResult(YtMusicRepository.playlistEntries(playlist.browseId))
@@ -2068,6 +2084,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         reordered: List<Song>,
         onResult: (Boolean) -> Unit = {},
     ) {
+        if (playlist.browseId.startsWith("local:playlist:")) {
+            val positions = reordered.mapNotNull { it.setVideoId?.removePrefix("local-entry:")?.toIntOrNull() }
+            val saved = positions.size == reordered.size &&
+                com.music.bitchord.data.spotify.LocalPlaylistStore.reorderSongs(
+                    playlist.browseId, original.map { it.videoId }, positions,
+                )
+            if (saved) reloadLocalDetail(playlist.browseId)
+            return onResult(saved)
+        }
         if (!requireSignIn()) return onResult(false)
         viewModelScope.launch {
             YtMusicRepository.reorderPlaylist(
@@ -4223,7 +4248,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     if (localPlaylist.songs.isEmpty()) {
                         UiState.Error(
                             text(
-                                if (localPlaylist.isFolder) R.string.folder_empty else R.string.spotify_import_empty_playlist,
+                                if (localPlaylist.isFolder) R.string.folder_empty else R.string.local_playlist_empty,
                             ),
                         )
                     } else {
@@ -4599,7 +4624,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     if (localPlaylist.songs.isEmpty()) {
                         UiState.Error(
                             text(
-                                if (localPlaylist.isFolder) R.string.folder_empty else R.string.spotify_import_empty_playlist,
+                                if (localPlaylist.isFolder) R.string.folder_empty else R.string.local_playlist_empty,
                             ),
                         )
                     } else {

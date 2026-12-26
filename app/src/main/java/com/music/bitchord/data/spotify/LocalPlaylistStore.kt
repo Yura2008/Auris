@@ -62,6 +62,11 @@ object LocalPlaylistStore {
                         albumId = sObj.optString("albumId", null).takeIf { !it.isNullOrBlank() && it != "null" },
                         albumName = sObj.optString("albumName", null).takeIf { !it.isNullOrBlank() && it != "null" },
                         isVideo = sObj.optBoolean("isVideo", false),
+                        isVideoOrigin = sObj.optBoolean("isVideoOrigin", sObj.optBoolean("isVideo", false)),
+                        localUri = sObj.optString("localUri", null).takeIf { !it.isNullOrBlank() && it != "null" },
+                        localPath = sObj.optString("localPath", null).takeIf { !it.isNullOrBlank() && it != "null" },
+                        sourceQuality = sObj.optString("sourceQuality", null).takeIf { !it.isNullOrBlank() && it != "null" },
+                        isExplicit = if (sObj.has("isExplicit") && !sObj.isNull("isExplicit")) sObj.optBoolean("isExplicit") else null,
                     )
                     songs.add(song)
                 }
@@ -79,7 +84,7 @@ object LocalPlaylistStore {
     }
 
     fun savePlaylist(title: String, songs: List<Song>): LocalPlaylist {
-        val id = "sp_local_" + System.currentTimeMillis()
+        val id = "sp_local_" + java.util.UUID.randomUUID().toString()
         val playlist = LocalPlaylist(id = id, title = title, songs = songs)
         val updated = listOf(playlist) + _playlists.value.filterNot { it.id == id }
         _playlists.value = updated
@@ -109,15 +114,32 @@ object LocalPlaylistStore {
     fun folders(): List<LocalPlaylist> = _playlists.value.filter { it.isFolder }
 
     /** Adds [song] to a folder, and says whether it was already in it. */
-    fun addToFolder(folderId: String, song: Song): Boolean {
-        val cleanId = folderId.removePrefix("local:playlist:")
+    fun addToFolder(folderId: String, song: Song): Boolean =
+        (addSongs(folderId, listOf(song)) ?: 0) > 0
+
+    /** Add tracks atomically to a local playlist or folder, preserving the order. Null means no such collection. */
+    fun addSongs(id: String, songs: List<Song>): Int? {
         val current = _playlists.value
-        val folder = current.firstOrNull { it.id == cleanId || it.browseId == folderId } ?: return false
-        if (folder.songs.any { it.videoId == song.videoId }) return false
-        val updated = current.map {
-            if (it.id == folder.id) it.copy(songs = it.songs + song) else it
+        val playlist = getPlaylist(id) ?: return null
+        val existing = playlist.songs.map { it.videoId }.toMutableSet()
+        val added = songs.filter { existing.add(it.videoId) }.map { it.copy(setVideoId = null) }
+        if (added.isEmpty()) return 0
+        _playlists.value = current.map {
+            if (it.id == playlist.id) it.copy(songs = it.songs + added) else it
         }
-        _playlists.value = updated
+        persist()
+        return added.size
+    }
+
+    /** Reject a stale or incomplete reorder rather than dropping entries. */
+    fun reorderSongs(id: String, originalIds: List<String>, positions: List<Int>): Boolean {
+        val playlist = getPlaylist(id) ?: return false
+        if (playlist.songs.map { it.videoId } != originalIds ||
+            positions.sorted() != playlist.songs.indices.toList()
+        ) return false
+        _playlists.value = _playlists.value.map {
+            if (it.id == playlist.id) it.copy(songs = positions.map { index -> playlist.songs[index] }) else it
+        }
         persist()
         return true
     }
@@ -196,6 +218,11 @@ object LocalPlaylistStore {
                     sObj.put("albumId", song.albumId)
                     sObj.put("albumName", song.albumName)
                     sObj.put("isVideo", song.isVideo)
+                    sObj.put("isVideoOrigin", song.isVideoOrigin)
+                    sObj.put("localUri", song.localUri)
+                    sObj.put("localPath", song.localPath)
+                    sObj.put("sourceQuality", song.sourceQuality)
+                    sObj.put("isExplicit", song.isExplicit)
                     songsArray.put(sObj)
                 }
                 pObj.put("songs", songsArray)

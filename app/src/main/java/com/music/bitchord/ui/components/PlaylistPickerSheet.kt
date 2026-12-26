@@ -101,6 +101,8 @@ fun PlaylistPickerSheet(
     collectionTitle: String? = null,
     collectionThumbnailUrl: String? = null,
     startCreating: Boolean = false,
+    onCreateLocal: ((String) -> Unit)? = null,
+    canCreateRemote: Boolean = true,
 ) {
     var creating by remember { mutableStateOf(startCreating) }
     // By id rather than by value: the list is re-fetched under an open sheet,
@@ -113,6 +115,8 @@ fun PlaylistPickerSheet(
             // form; the sheet's own dismiss is the way out.
             onBack = if (startCreating) null else ({ creating = false }),
             onCreate = onCreate,
+            onCreateLocal = onCreateLocal,
+            canCreateRemote = canCreateRemote,
             modifier = modifier,
         )
         return
@@ -320,10 +324,13 @@ private fun PlaylistRow(playlist: UserPlaylist, selected: Boolean, onClick: () -
 private fun NewPlaylistForm(
     onBack: (() -> Unit)?,
     onCreate: (String, PlaylistPrivacy) -> Unit,
+    onCreateLocal: ((String) -> Unit)?,
+    canCreateRemote: Boolean,
     modifier: Modifier = Modifier,
 ) {
     var name by remember { mutableStateOf("") }
     var privacy by remember { mutableStateOf(PlaylistPrivacy.PRIVATE) }
+    var local by remember { mutableStateOf(onCreateLocal != null) }
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
 
@@ -334,7 +341,8 @@ private fun NewPlaylistForm(
     val submit: () -> Unit = {
         if (name.isNotBlank()) {
             focusManager.clearFocus()
-            onCreate(name, privacy)
+            if (local && onCreateLocal != null) onCreateLocal(name.trim())
+            else if (canCreateRemote) onCreate(name.trim(), privacy)
         }
     }
 
@@ -367,7 +375,7 @@ private fun NewPlaylistForm(
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 Text(
-                    text = stringResource(R.string.saved_to_youtube_music_account),
+                    text = stringResource(if (local) R.string.playlist_saved_on_device else R.string.saved_to_youtube_music_account),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -424,6 +432,17 @@ private fun NewPlaylistForm(
             }
         }
 
+        if (onCreateLocal != null && canCreateRemote) {
+            SheetHeading(stringResource(R.string.playlist_location).uppercase(Locale.getDefault()))
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                PrivacyPill(Icons.Rounded.Lock, stringResource(R.string.on_device), local) { local = true }
+                PrivacyPill(Icons.Rounded.Public, stringResource(R.string.playlist_youtube_music), !local) { local = false }
+            }
+        }
+        if (!local) {
         SheetHeading(stringResource(R.string.who_can_see_it).uppercase(Locale.getDefault()))
         Row(
             modifier = Modifier
@@ -434,13 +453,18 @@ private fun NewPlaylistForm(
             PlaylistPrivacy.entries.forEach { option ->
                 PrivacyPill(
                     icon = option.icon,
-                    label = option.label,
+                    label = stringResource(when (option) {
+                        PlaylistPrivacy.PRIVATE -> R.string.playlist_privacy_private
+                        PlaylistPrivacy.UNLISTED -> R.string.playlist_privacy_unlisted
+                        PlaylistPrivacy.PUBLIC -> R.string.playlist_privacy_public
+                    }),
                     selected = option == privacy,
                     onClick = { privacy = option },
                 )
             }
         }
 
+        }
         Spacer(Modifier.height(20.dp))
         Button(
             onClick = submit,

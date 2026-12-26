@@ -303,4 +303,5 @@
     <string name="queue_suggest_album">From album</string>
     <string name="queue_search_nothing_here">Nothing here yet</string>
     <string name="home_chip_all">All</string>
+    <string name="playlist_create_location">On device or YouTube Music</string>
 </resources>

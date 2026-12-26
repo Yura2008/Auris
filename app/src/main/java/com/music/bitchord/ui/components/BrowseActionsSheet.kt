@@ -105,6 +105,7 @@ data class LocalCollectionActions(
     val title: String,
     val onRename: (String) -> Unit,
     val onDelete: () -> Unit,
+    val isFolder: Boolean = true,
 )
 
 /**
@@ -293,18 +294,18 @@ fun BrowseActionsSheet(
             // the one collection here whose loss cannot be undone by tapping
             // the same row again.
             localCollection?.let { local ->
-                ActionRow(Icons.Rounded.Edit, stringResource(R.string.rename_folder)) {
-                    onAskForName(renameFolderHeading, local.title, local.onRename)
+                ActionRow(Icons.Rounded.Edit, stringResource(if (local.isFolder) R.string.rename_folder else R.string.rename_playlist)) {
+                    onAskForName(if (local.isFolder) renameFolderHeading else renamePlaylistHeading, local.title, local.onRename)
                 }
                 if (confirmingLocalDelete) {
                     ActionRow(
                         icon = Icons.Rounded.DeleteForever,
-                        label = stringResource(R.string.delete_folder_confirmation, target.title),
+                        label = stringResource(if (local.isFolder) R.string.delete_folder_confirmation else R.string.delete_playlist_confirmation, target.title),
                         tint = MaterialTheme.colorScheme.error,
                         onClick = local.onDelete,
                     )
                 } else {
-                    ActionRow(Icons.Rounded.Delete, stringResource(R.string.delete_folder)) {
+                    ActionRow(Icons.Rounded.Delete, stringResource(if (local.isFolder) R.string.delete_folder else R.string.delete_playlist)) {
                         confirmingLocalDelete = true
                     }
                 }

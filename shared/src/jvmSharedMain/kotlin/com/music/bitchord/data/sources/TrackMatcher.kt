@@ -52,6 +52,8 @@ object TrackMatcher {
         val isExplicit: Boolean? = null,
         /** Music-video timing includes visual intros/outros that catalogue audio omits. */
         val isVideo: Boolean = false,
+        /** Spotify supplies a specific recording, not merely a song name. */
+        val strictRecording: Boolean = false,
     )
 
     fun targetOf(song: Song) = Target(
@@ -145,6 +147,7 @@ object TrackMatcher {
      */
     fun bestOrSameArtist(candidates: List<Song>, target: Target): Song? {
         best(candidates, target)?.let { return it }
+        if (target.strictRecording) return null
         val wantedNoVocal = (parseTitle(target.title, target.artist).versions + albumVersionMarkers(target.album)) intersect
             NOVOCAL_TAKES
         return candidates.firstOrNull {
@@ -306,6 +309,11 @@ object TrackMatcher {
      * track — still plays what the user asked for.
      */
     fun score(candidate: Song, target: Target): Int? {
+        if (target.strictRecording) {
+            if (!sharesArtist(target.artist, candidate.artist) || !sameTitle(candidate, target)) return null
+            // With a known duration, an unknown or materially different runtime is not proof of the same recording.
+            if (target.durationSec != null && !withinSeconds(candidate, target, 8)) return null
+        }
         val wanted = parseTitle(target.title, target.artist)
         val got = parseTitle(candidate.title, candidate.artist)
         if (wanted.core.isBlank() || got.core.isBlank()) return null

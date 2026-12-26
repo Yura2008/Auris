@@ -1386,7 +1386,8 @@ object SourceResolver {
                 )
             } ?: return null
             var matches = TrackMatcher.ranked(candidates, target)
-            if (requireSharedArtist) {
+            // Automatic replacement must not switch performers. With no credit, keep the existing policy.
+            if (requireSharedArtist || target.artist.isNotBlank()) {
                 matches = matches.filter { TrackMatcher.sharesArtist(target.artist, it.artist) }
             }
             // JioSaavn can return different audio under the same title and

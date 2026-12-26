@@ -37,6 +37,8 @@ import java.util.concurrent.atomic.AtomicInteger
 data class SpotifyImportTrack(
     val title: String,
     val artist: String,
+    val durationMs: Int? = null,
+    val album: String? = null,
 )
 
 /** The result of fetching and resolving a Spotify playlist's tracks. */
@@ -141,7 +143,15 @@ object SpotifyImporter {
                     }
                     ?: ""
                 if (title.isNotBlank()) {
-                    tracks.add(SpotifyImportTrack(title = title.trim(), artist = subtitle.trim()))
+                    tracks.add(
+                        SpotifyImportTrack(
+                            title = title.trim(),
+                            artist = subtitle.trim(),
+                            durationMs = runCatching { obj.int("durationMs") ?: obj.int("duration") }
+                                .getOrNull()?.takeIf { it >= 1000 },
+                            album = obj.obj("album")?.str("name"),
+                        ),
+                    )
                 }
             }
 
@@ -211,6 +221,7 @@ object SpotifyImporter {
             artist = track.artist,
             durationSec = track.durationMs.takeIf { it > 0 }?.div(1000),
             album = track.album,
+            strictRecording = true,
         )
         // The queries, in the order the matcher wants them: the title with the
         // artist, then the title alone.
@@ -310,7 +321,14 @@ object SpotifyImporter {
                 val artist = data.obj("artists")?.arr("items").orEmpty().mapNotNull { artist ->
                     artist.jsonObject.obj("profile")?.str("name")
                 }.joinToString(", ")
-                out.add(SpotifyImportTrack(title = title, artist = artist))
+                out.add(
+                    SpotifyImportTrack(
+                        title = title,
+                        artist = artist,
+                        durationMs = data.obj("duration")?.int("totalMilliseconds"),
+                        album = data.obj("albumOfTrack")?.str("name"),
+                    ),
+                )
             }
             val total = content.int("totalCount") ?: break
             offset += items.size
@@ -334,10 +352,21 @@ object SpotifyImporter {
         val deferredResults = tracks.map { track ->
             async(Dispatchers.IO) {
                 semaphore.withPermit {
-                    val query = "${track.title} ${track.artist}".trim()
-                    val searchResult = YtMusicRepository.search(query, SearchFilter.SONGS).getOrNull()
-                    val matchedSong = searchResult?.filterIsInstance<SearchResult.Track>()
-                        ?.firstOrNull()?.song
+                    val target = TrackMatcher.Target(
+                        title = track.title,
+                        artist = track.artist,
+                        durationSec = track.durationMs?.takeIf { it > 0 }?.div(1000),
+                        album = track.album,
+                        strictRecording = true,
+                    )
+                    // Never accept the search engine's first row just because it has the same title.
+                    var matchedSong: Song? = null
+                    for (query in TrackMatcher.queries(target)) {
+                        val candidates = YtMusicRepository.search(query, SearchFilter.SONGS)
+                            .getOrNull().orEmpty().mapNotNull { it.songOrNull() }
+                        matchedSong = TrackMatcher.best(candidates, target)
+                        if (matchedSong != null) break
+                    }
 
                     val done = completedCount.incrementAndGet()
                     onProgress(done, total)

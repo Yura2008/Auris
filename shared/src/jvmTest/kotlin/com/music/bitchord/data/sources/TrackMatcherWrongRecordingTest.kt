@@ -273,4 +273,16 @@ class TrackMatcherWrongRecordingTest {
             TrackMatcher.Target("DJ Snake - Taki Taki", "DJ Snake", 212),
         )
     }
+    @Test
+    fun `Spotify rejects a different performer even at the exact duration`() {
+        val target = TrackMatcher.Target("Blue Evening", "Original Quartet", 240, strictRecording = true)
+        val cover = song("Blue Evening", "Another Quartet", "4:00")
+        val live = song("Blue Evening (Live)", "Original Quartet", "4:00")
+        val wrongLength = song("Blue Evening", "Original Quartet", "4:30")
+        val right = song("Blue Evening", "Original Quartet", "4:01")
+        assertNull(TrackMatcher.best(listOf(cover, live, wrongLength), target))
+        assertNull(TrackMatcher.bestOrSameArtist(listOf(cover, live, wrongLength), target))
+        assertEquals(right, TrackMatcher.best(listOf(cover, right), target))
+    }
+
 }

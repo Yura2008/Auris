@@ -3763,9 +3763,11 @@ internal fun BitChordApp(
                 ?.takeIf { !fromPlayer && song.setVideoId != null }
             // The folder this page is, when it is one. A track on a folder's
             // page can be taken back out of it; a track anywhere else cannot.
-            val openFolder = detail?.browseId
+            val openLocalCollection = detail?.browseId
                 ?.let { com.music.bitchord.data.spotify.LocalPlaylistStore.getPlaylist(it) }
-                ?.takeIf { it.isFolder && !fromPlayer }
+                ?.takeIf { !fromPlayer }
+            val openFolder = openLocalCollection?.takeIf { it.isFolder }
+            val openLocalPlaylist = openLocalCollection?.takeIf { !it.isFolder }
             // Asked of the cache's index off the main thread as the menu opens,
             // so "Remove from cache" is only offered for a track it holds.
             // Re-asked when the cache changes, which is what drops the row
@@ -3835,7 +3837,13 @@ internal fun BitChordApp(
                     sheets.playlistPick.title = null
                     sheets.playlistPick.artwork = null
                 },
-                onRemoveFromPlaylist = editable?.let {
+                onRemoveFromPlaylist = openLocalPlaylist?.let { local ->
+                    {
+                        sheets.songMenu.song = null
+                        com.music.bitchord.data.spotify.LocalPlaylistStore.removeFromFolder(local.id, song)
+                        viewModel.reloadLocalDetail(local.browseId)
+                    }
+                } ?: editable?.let {
                     {
                         sheets.songMenu.song = null
                         viewModel.removeFromPlaylist(it.browseId, song)
@@ -6332,6 +6340,7 @@ private fun RootPage(
             // belongs to the device and works signed out.
             onNewFolder = { sheets.creatingFolder = true },
             folders = inputs.folderItems,
+            localPlaylistItems = inputs.localPlaylistItems,
             onShowAll = { shelf -> sheets.libraryShowAll = shelf },
             replay = {
                 if (libraryReplayVisible) {
@@ -6356,9 +6365,7 @@ private fun RootPage(
             links = libraryLinks(),
             // Each list remembered against what it is built from, so an
             // unchanged Library is handed the same instances and can skip.
-            deviceItems = libraryDeviceItems(inputs.downloadedReleasesState.value).let { downloaded ->
-                remember(downloaded, inputs.localPlaylistItems) { downloaded + inputs.localPlaylistItems }
-            },
+            deviceItems = libraryDeviceItems(inputs.downloadedReleasesState.value),
             podcastShelves = remember(podcastsEnabled, podcastLikedShelf, podcastLaterShelf) {
                 if (podcastsEnabled) {
                     listOfNotNull(podcastLikedShelf, podcastLaterShelf)
@@ -6825,12 +6832,26 @@ private fun RootOverlays(
         // screen for the sheet's exit must not add or create anything.
         val stillOpen = { sheets.playlistPick.songs != null || sheets.creatingPlaylist }
         PlaylistPickerSheet(
-            playlists = playlists,
-            loading = playlistsLoading,
+            playlists = localPlaylists.filter { !it.isFolder }.map { local ->
+                UserPlaylist(
+                    playlistId = local.browseId,
+                    title = local.title,
+                    subtitle = context.getString(R.string.local_playlist_subtitle, local.songs.size),
+                    thumbnailUrl = local.songs.firstOrNull { !it.thumbnailUrl.isNullOrBlank() }?.thumbnailUrl,
+                )
+            } + if (signedIn()) playlists else emptyList(),
+            loading = signedIn() && playlistsLoading,
             tracks = target,
             collectionTitle = request.title,
             collectionThumbnailUrl = request.artwork,
             startCreating = target.isEmpty(),
+            canCreateRemote = signedIn(),
+            onCreateLocal = onCreateLocal@{ title ->
+                if (!stillOpen()) return@onCreateLocal
+                com.music.bitchord.data.spotify.LocalPlaylistStore.savePlaylist(title.trim(), target.distinctBy { it.videoId })
+                showQueueNotice(context.getString(R.string.local_playlist_created))
+                dismiss()
+            },
             onAdd = onAdd@{ picked ->
                 if (!stillOpen()) return@onAdd
                 when (target.size) {
@@ -6950,8 +6971,13 @@ private fun RootOverlays(
         SpotifyImportAlert(
             hazeState = hazeState,
             signedIn = signedIn(),
-            onImported = { title, privacy, songs ->
-                viewModel.createPlaylistWithVideoIds(
+            onImported = { title, privacy, songs, local ->
+                if (local) {
+                    val saved = com.music.bitchord.data.spotify.LocalPlaylistStore.savePlaylist(title, songs)
+                    showQueueNotice(context.getString(R.string.spotify_import_done, saved.title))
+                    viewModel.openDetail(saved.browseId, saved.title,
+                        context.getString(R.string.local_playlist_subtitle, songs.size), songs.firstOrNull()?.thumbnailUrl)
+                } else viewModel.createPlaylistWithVideoIds(
                     title,
                     privacy,
                     songs.map { it.videoId },
@@ -6965,7 +6991,7 @@ private fun RootOverlays(
                         ),
                     )
                     browseId?.let { id ->
-                        viewModel.openDetail(id, pTitle, "${songs.size} songs", songs.firstOrNull()?.thumbnailUrl)
+                        viewModel.openDetail(id, pTitle, context.resources.getQuantityString(R.plurals.song_count_plural, songs.size, songs.size), songs.firstOrNull()?.thumbnailUrl)
                     }
                 }
             },
@@ -7017,13 +7043,18 @@ private fun RootOverlays(
         // device, rather than on an account that may not exist.
         val localFolder = target.browseId
             ?.let { com.music.bitchord.data.spotify.LocalPlaylistStore.getPlaylist(it) }
-            ?.takeIf { it.isFolder }
+        val localReorder = localFolder?.takeIf { !it.isFolder && it.songs.size > 1 }?.let { local ->
+            UserPlaylist(local.browseId, local.title,
+                context.getString(R.string.local_playlist_subtitle, local.songs.size),
+                local.songs.firstOrNull()?.thumbnailUrl)
+        }
         BrowseActionsSheet(
             // The live answer, not the one the target was built with.
             target = target.copy(playlist = playlist),
             localCollection = localFolder?.let { folder ->
                 com.music.bitchord.ui.components.LocalCollectionActions(
                     title = folder.title,
+                    isFolder = folder.isFolder,
                     onRename = { name ->
                         sheets.browseMenu.target = null
                         com.music.bitchord.data.spotify.LocalPlaylistStore.renamePlaylist(folder.id, name)
@@ -7063,8 +7094,7 @@ private fun RootOverlays(
                 sheets.playlistPick.title = target.title
                 sheets.playlistPick.artwork = target.thumbnailUrl
             }.takeIf {
-                signedIn() && remote &&
-                    (target.type == BrowseType.ALBUM || target.type == BrowseType.PLAYLIST)
+                (target.type == BrowseType.ALBUM || target.type == BrowseType.PLAYLIST)
             },
             onOpen = target.browseId
                 ?.takeIf { target.fromCard }
@@ -7156,7 +7186,7 @@ private fun RootOverlays(
                     viewModel.renamePlaylist(p, name)
                 }
             },
-            onReorder = playlist?.let { p ->
+            onReorder = (playlist ?: localReorder)?.let { p ->
                 {
                     sheets.browseMenu.target = null
                     sheets.reorder.playlist = p

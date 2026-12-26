@@ -1550,4 +1550,12 @@
     <string name="addon_backup_read_failed_message">Check the file is still there and try again.</string>
     <string name="addon_backup_restore_signins">Restore sign-ins</string>
     <string name="addon_backup_export_too_large">These add-ons are too large for one backup file.</string>
+    <string name="playlist_saved_on_device">Saved on this device</string>
+    <string name="playlist_location">Save playlist to</string>
+    <string name="playlist_youtube_music">YouTube Music</string>
+    <string name="playlist_privacy_private">Private</string>
+    <string name="playlist_privacy_unlisted">Unlisted</string>
+    <string name="playlist_privacy_public">Public</string>
+    <string name="local_playlist_created">Playlist created on this device</string>
+    <string name="local_playlist_empty">This playlist is empty. Add songs from a song\'s menu.</string>
 </resources>

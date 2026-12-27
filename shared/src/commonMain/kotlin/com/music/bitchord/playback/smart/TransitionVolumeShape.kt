@@ -1,5 +1,6 @@
 package com.music.bitchord.playback.smart
 
+import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.pow
 import kotlin.math.sin
@@ -111,9 +112,9 @@ enum class TransitionVolumeShape {
 
     private companion object {
         /** The sine/cosine pair: equal power, so the two sides never dip. */
-        fun rise(p: Float): Float = sin(p * (Math.PI / 2.0)).toFloat()
+        fun rise(p: Float): Float = sin(p * (PI / 2.0)).toFloat()
 
-        fun fall(p: Float): Float = cos(p * (Math.PI / 2.0)).toFloat()
+        fun fall(p: Float): Float = cos(p * (PI / 2.0)).toFloat()
 
         /** Where the outgoing side drops in a slam, as a share of the overlap. */
         const val SLAM_AT = 0.62f

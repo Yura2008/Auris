@@ -1,5 +1,7 @@
 package com.music.bitchord.playback
 
+import kotlinx.coroutines.flow.MutableStateFlow
+
 /**
  * The way the Automix panel reaches the engine to ask for the analysis it is
  * waiting on.
@@ -22,8 +24,7 @@ package com.music.bitchord.playback
  * every earlier one is the same request.
  */
 object AutomixAnalysisDemand {
-    @Volatile
-    private var handler: (() -> Unit)? = null
+    private val handler = MutableStateFlow<(() -> Unit)?>(null)
 
     /**
      * Installs [handler] as the thing that answers an analysis demand.
@@ -33,12 +34,12 @@ object AutomixAnalysisDemand {
      * actually playing.
      */
     fun install(handler: () -> Unit) {
-        this.handler = handler
+        this.handler.value = handler
     }
 
     /** Forgets the handler, for a service that is going away. */
     fun clear() {
-        handler = null
+        handler.value = null
     }
 
     /**
@@ -48,6 +49,6 @@ object AutomixAnalysisDemand {
      * has no analysis engine simply does nothing.
      */
     fun request() {
-        handler?.invoke()
+        handler.value?.invoke()
     }
 }

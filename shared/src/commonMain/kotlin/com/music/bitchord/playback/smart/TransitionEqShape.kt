@@ -3,6 +3,7 @@ package com.music.bitchord.playback.smart
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.hypot
+import kotlin.math.pow
 import kotlin.math.sin
 
 /**
@@ -67,7 +68,7 @@ enum class TransitionEqShape(
         val highest = 20_000.0
         for (index in 0 until points) {
             val fraction = if (points == 1) 0.0 else index.toDouble() / (points - 1)
-            val hz = lowest * Math.pow(highest / lowest, fraction)
+            val hz = lowest * (highest / lowest).pow(fraction)
             out.add(magnitudeDb(hz, sampleRate))
         }
         return out
@@ -81,7 +82,7 @@ enum class TransitionEqShape(
      */
     fun magnitudeDb(hz: Double, sampleRate: Int = 48_000): Float {
         if (isFlat || sampleRate <= 0) return 0f
-        val amplitude = Math.pow(10.0, gainDb / 40.0)
+        val amplitude = 10.0.pow(gainDb / 40.0)
         val omega = 2.0 * PI * centerHz / sampleRate
         val alpha = sin(omega) / (2.0 * Q)
         val b0 = 1.0 + alpha * amplitude

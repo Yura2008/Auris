@@ -1,0 +1,39 @@
+name: Auris iOS Core Verification
+
+on:
+  push:
+    branches: [ios]
+    paths:
+      - 'ios-port/**'
+      - 'shared/src/commonMain/**'
+      - 'shared/src/commonTest/**'
+      - '.github/workflows/ios-core.yml'
+      - 'gradle/wrapper/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auris-ios-core-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-core:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check Apple tools
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices booted
+      - name: Verify shared behavior on JVM and iOS simulator
+        run: ./gradlew -p ios-port jvmTest iosSimulatorArm64Test --stacktrace
+      - name: Compile existing shared code to iPhone ARM64 framework
+        run: ./gradlew -p ios-port linkReleaseFrameworkIosArm64 --stacktrace

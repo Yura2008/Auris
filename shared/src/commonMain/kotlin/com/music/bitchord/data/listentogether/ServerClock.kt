@@ -1,5 +1,11 @@
 package com.music.bitchord.data.listentogether
 
+import kotlin.time.TimeSource
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+
+private val clockOrigin = TimeSource.Monotonic.markNow()
+
 
 /**
  * This device's offset from the party server's clock.
@@ -36,53 +42,49 @@ package com.music.bitchord.data.listentogether
 class ServerClock(
     /**
      * This device's monotonic milliseconds. Injected because the right source differs per platform:
-     * Android wants `SystemClock.elapsedRealtime`, which counts through deep sleep, and a desktop
-     * has `System.nanoTime`. Both are monotonic, which is the whole requirement — see the note on
+     * Android wants `SystemClock.elapsedRealtime`, which counts through deep sleep, while desktop
+     * and iOS use Kotlin’s monotonic time source. Both are monotonic, which is the whole requirement — see the note on
      * the wall clock above.
      */
-    private val localNowMs: () -> Long = { System.nanoTime() / 1_000_000L },
+    private val localNowMs: () -> Long = { clockOrigin.elapsedNow().inWholeMilliseconds },
 ) {
 
     private data class Sample(val offsetMs: Long, val roundTripMs: Long, val takenAtMs: Long)
 
-    private val samples = ArrayDeque<Sample>()
+    // A single immutable, atomic snapshot replaces JVM-only monitor and volatile fields.
+    // StateFlow.update retries against the latest state if two callers race.
+    private data class ClockState(
+        val samples: List<Sample> = emptyList(),
+        val offsetMs: Long? = null,
+        val roundTripMs: Long = 0,
+    )
 
-    @Volatile
-    var offsetMs: Long? = null
-        private set
+    private val state = MutableStateFlow(ClockState())
 
-    @Volatile
-    var roundTripMs: Long = 0
-        private set
+    val offsetMs: Long? get() = state.value.offsetMs
+    val roundTripMs: Long get() = state.value.roundTripMs
 
     /** True once at least one round trip has completed. */
     val synced: Boolean get() = offsetMs != null
 
-    @Synchronized
     fun record(sentAtLocalMs: Long, serverMs: Long, receivedAtLocalMs: Long) {
         val roundTrip = (receivedAtLocalMs - sentAtLocalMs).coerceAtLeast(0)
         val midpoint = sentAtLocalMs + roundTrip / 2
-        samples.addLast(Sample(serverMs - midpoint, roundTrip, receivedAtLocalMs))
-        while (samples.size > WINDOW) samples.removeFirst()
-
-        // Stale samples are dropped before choosing, or one lucky round trip
-        // early in a session would pin the offset for the whole of it — and
-        // clocks do drift, on a phone by milliseconds per minute.
-        val cutoff = receivedAtLocalMs - SAMPLE_TTL_MS
-        val usable = samples.filter { it.takenAtMs >= cutoff }.ifEmpty { samples.toList() }
-        val best = usable.minBy { it.roundTripMs }
-        offsetMs = best.offsetMs
-        roundTripMs = best.roundTripMs
+        val sample = Sample(serverMs - midpoint, roundTrip, receivedAtLocalMs)
+        state.update { previous ->
+            val samples = (previous.samples + sample).takeLast(WINDOW)
+            val cutoff = receivedAtLocalMs - SAMPLE_TTL_MS
+            val usable = samples.filter { it.takenAtMs >= cutoff }.ifEmpty { samples }
+            val best = usable.minBy { it.roundTripMs }
+            ClockState(samples, best.offsetMs, best.roundTripMs)
+        }
     }
 
     /** The server's clock, read from here. Null until the first pong lands. */
     fun serverNowMs(): Long? = offsetMs?.let { localNowMs() + it }
 
-    @Synchronized
     fun reset() {
-        samples.clear()
-        offsetMs = null
-        roundTripMs = 0
+        state.value = ClockState()
     }
 
     /** This device's monotonic reading, for stamping a ping on its way out. */
